@@ -1,0 +1,19 @@
+# --- ملفات بيئة التطوير ---
+.idea/
+.vs/
+*.user
+*.suo
+
+# --- مجلدات البناء (Build) ---
+[Bb]in/
+[Oo]bj/
+
+# --- مجلدات الويب (Web App) ---
+# بما أن GymApp_web مشروع داخلي، تجاهل الـ node_modules فيه
+GymApp_web/node_modules/
+GymApp_web/bin/
+GymApp_web/obj/
+
+# --- ملفات تعريفية ---
+*.log
+*.tmp

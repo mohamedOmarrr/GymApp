@@ -1,0 +1,928 @@
+﻿
+@{
+    ViewData["Title"] = "Sessions";
+}
+
+<!-- Session Page =====================================-->
+<main
+    class="pl-0 navSwitch:pl-72 py-lg min-h-screen bg-slate-50/30 lg:bg-transparent dark:bg-dark-main lg:pr-margin-desktop p-4 pt-10 navSwitch:pt-0 "
+>
+    <div
+        class="flex flex-col md:flex-row md:items-end justify-between gap-gutter mb-xl px-4 lg:px-0 pt-10"
+    >
+        <div>
+            <p
+                class="text-primary dark:text-indigo-400 font-bold tracking-widest text-1xl mb-2"
+            >
+                Weekly Performance
+            </p>
+            <h1
+                class="font-display-lg text-4xl text-orange-600 mb-2 lg:text-5xl font-bold"
+            >
+                Training Schedule
+            </h1>
+            <p
+                class="text-on-surface-variant dark:text-dark-sub max-w-xl text-sm lg:text-base"
+            >
+                Monitor and manage the high-velocity training sessions across all
+                disciplines for the current week.
+            </p>
+        </div>
+
+        <div class="custom-scrollbar-container overflow-x-auto">
+            <div class="custom-scrollbar-container overflow-x-auto">
+                <div
+                    id="sessions-tabs-container"
+                    class="flex items-center gap-4 w-fit bg-white lg:bg-surface-container-low p-2 px-1 rounded-xl border border-slate-200 lg:border-outline-variant/30 dark:bg-dark-card dark:border-dark-border -mx-4 px-4 lg:mx-0 lg:px-0 mt-4 lg:mt-0 transition-colors duration-300"
+                >
+                    <button
+                        data-active="true"
+                        class="session-tab-btn px-3 py-2.5 rounded-xl bg-primary text-white font-label-md text-label-md font-bold transition-all whitespace-nowrap"
+                    >
+                        All Sessions
+                    </button>
+                    <button
+                        class="session-tab-btn px-6 py-2.5 rounded-lg text-on-surface-variant dark:text-dark-body hover:bg-surface-container dark:hover:bg-dark-container font-label-md text-label-md font-medium transition-all whitespace-nowrap"
+                    >
+                        Yoga
+                    </button>
+                    <button
+                        class="session-tab-btn px-6 py-2.5 rounded-lg text-on-surface-variant dark:text-dark-body hover:bg-surface-container dark:hover:bg-dark-container font-label-md text-label-md font-medium transition-all whitespace-nowrap"
+                    >
+                        Boxing
+                    </button>
+                    <button
+                        class="session-tab-btn px-6 py-2.5 rounded-lg text-on-surface-variant dark:text-dark-body hover:bg-surface-container dark:hover:bg-dark-container font-label-md text-label-md font-medium transition-all whitespace-nowrap"
+                    >
+                        CrossFit
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div
+        class="flex lg:grid lg:grid-cols-7 gap-3 lg:gap-4 mb-xl overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden px-4 lg:px-0 transition-colors duration-300"
+    >
+        <script>
+            const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+            const currentFullDate = new Date();
+            const currentDayIndex = currentFullDate.getDay();
+
+            const distanceToMonday =
+                currentDayIndex === 0 ? 6 : currentDayIndex - 1;
+            const mondayDate = new Date(currentFullDate);
+            mondayDate.setDate(currentFullDate.getDate() - distanceToMonday);
+
+            days.forEach((day, index) => {
+                const thisDayDate = new Date(mondayDate);
+                thisDayDate.setDate(mondayDate.getDate() + index);
+                const dayNumber = thisDayDate.getDate();
+                const isToday =
+                    thisDayDate.toDateString() === currentFullDate.toDateString();
+
+                document.write(`
+          <div class="flex flex-col gap-4 min-w-[65px] lg:min-w-0 flex-shrink-0">
+              <div class="text-center py-4 rounded-xl border lg:border-none transition-colors duration-300 ${
+                    isToday
+                        ? "bg-blue-600 lg:bg-primary text-white shadow-lg border-blue-600 dark:bg-primary dark:border-primary"
+                        : "bg-white lg:bg-surface-container text-slate-700 lg:text-on-surface-variant border-slate-200/60 dark:bg-dark-card dark:lg:bg-dark-container dark:text-dark-title dark:border-dark-border"
+                }">
+                  <p class="text-[11px] lg:text-caption font-caption uppercase tracking-tighter opacity-80 font-bold ${isToday ? "text-white" : "text-slate-700 lg:text-on-surface-variant dark:text-dark-body"}">${day}</p>
+                  <p class="text-lg lg:text-headline-md font-display-lg font-black lg:font-bold ${isToday ? "text-white" : "text-slate-900 dark:text-dark-title"}">${dayNumber}</p>
+              </div>
+          </div>
+        `);
+            });
+        </script>
+    </div>
+
+    <div class="grid grid-cols-12 gap-gutter px-4 lg:px-0 pb-24 lg:pb-0">
+        <div
+            class="hidden lg:flex col-span-12 lg:col-span-4 flex-col gap-gutter"
+        >
+            <div
+                class="bg-primary text-white p-lg rounded-2xl relative overflow-hidden shadow-xl"
+            >
+                <div class="relative z-10">
+                    <h3 class="font-display-lg text-headline-lg mb-2">Daily Peak</h3>
+                    <p class="text-on-primary-container font-medium mb-8">
+                        Boxing with Marcus is 92% booked today.
+                    </p>
+                    <div class="flex items-end gap-2 mb-4">
+                        <span class="text-display-lg font-bold">230</span>
+                        <span class="text-label-md pb-3 opacity-80"
+                        >Total Attendees</span
+                        >
+                    </div>
+                    <div class="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+                        <div class="bg-white h-full w-[88%]"></div>
+                    </div>
+                </div>
+                <div
+                    class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"
+                ></div>
+            </div>
+
+            <div
+                class="bg-surface border border-outline-variant/30 p-lg rounded-2xl shadow-sm"
+            >
+                <div class="flex items-center justify-between mb-lg">
+                    <h3 class="font-headline-md text-headline-md text-on-surface">
+                        Quick Stats
+                    </h3>
+                    <span class="material-symbols-outlined text-primary"
+                    >insights</span
+                    >
+                </div>
+                <div class="space-y-6">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-caption text-outline font-caption uppercase">
+                                Average Fill Rate
+                            </p>
+                            <p class="text-headline-md font-bold text-on-surface">78%</p>
+                        </div>
+                        <span class="text-tertiary font-bold flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[18px]"
+                  >trending_up</span
+                  >+4.2%
+                </span>
+                    </div>
+                    <div class="h-[1px] bg-outline-variant/20 w-full"></div>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-caption text-outline font-caption uppercase">
+                                Session Capacity
+                            </p>
+                            <p class="text-headline-md font-bold text-on-surface">
+                                24/30
+                            </p>
+                        </div>
+                        <span class="text-secondary font-bold flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[18px]"
+                  >group</span
+                  >Avg.
+                </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- sessions list !!!!!!!!!!!!! -->
+        <div class="col-span-12 lg:col-span-8 flex flex-col gap-4">
+            <!-- desktop -->
+            <div class="flex flex-col gap-4">
+                <!-- first card you can loop -->
+                <div
+                    class="bento-item glass-card p-5 lg:p-6 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center gap-5 border-l-4 border-l-secondary bg-white dark:bg-[var(--bg-dark-card)] dark:border-l-indigo-500 shadow-sm transition-all hover:shadow-md"
+                >
+                    <!-- Time Block -->
+                    <div
+                        class="flex sm:flex-col items-center justify-center min-w-[80px] w-full sm:w-auto py-2.5 bg-surface-container dark:bg-[var(--bg-dark-mincards)] rounded-xl gap-2 sm:gap-0"
+                    >
+                        <p
+                            id="cardTime"
+                            class="font-bold text-primary dark:text-[var(--bg-dark-title)] text-lg sm:text-base"
+                        >
+                            08:00
+                        </p>
+                        <p
+                            id="cardAmpm"
+                            class="text-caption text-outline dark:text-[var(--bg-dark-sub)] font-medium"
+                        >
+                            AM
+                        </p>
+                    </div>
+
+                    <!-- Content Block -->
+                    <div
+                        class="flex-grow w-full flex flex-col md:flex-row md:items-center justify-between gap-4"
+                    >
+                        <!-- Info & Details -->
+                        <div class="space-y-3">
+                            <!-- Tag & Title -->
+                            <div class="flex flex-wrap items-center gap-2.5">
+                    <span
+                        class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container dark:bg-indigo-500/20 dark:text-indigo-300 text-[11px] font-bold uppercase tracking-wider"
+                    >CrossFit</span
+                    >
+                                <h4
+                                    class="text-body-lg font-bold text-on-surface dark:text-[var(--bg-dark-lite)]"
+                                >
+                                    High-Intensity Power Blast
+                                </h4>
+                            </div>
+
+                            <!-- Metadata -->
+                            <div
+                                class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-on-surface-variant dark:text-[var(--bg-dark-sub)] text-sm"
+                            >
+                                <div class="flex items-center gap-1">
+                      <span
+                          class="material-symbols-outlined text-[18px] text-outline dark:text-indigo-400"
+                      >person</span
+                      >
+                                    <span id="cardTrainer" class="text-body-md font-medium"
+                                    >David 'The Rock' Chen</span
+                                    >
+                                </div>
+                                <div class="flex items-center gap-1">
+                      <span
+                          class="material-symbols-outlined text-[18px] text-outline dark:text-indigo-400"
+                      >location_on</span
+                      >
+                                    <span id="cardLocation" class="text-body-md font-medium"
+                                    >Studio A</span
+                                    >
+                                </div>
+                                <div
+                                    class="flex items-center gap-1 text-primary dark:text-indigo-400"
+                                >
+                      <span class="material-symbols-outlined text-[18px]"
+                      >calendar_month</span
+                      >
+                                    <span class="text-body-md font-semibold">2026-06-15</span>
+                                    <span
+                                        class="text-xs text-outline/50 dark:text-[var(--bg-dark-sub)]/50 mx-0.5"
+                                    >to</span
+                                    >
+                                    <span class="text-body-md font-semibold">2026-06-20</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Booking Progress & Actions -->
+                        <div
+                            class="flex flex-row items-center justify-between md:justify-end gap-4 pt-3 md:pt-0 border-t border-dashed border-outline-variant/50 dark:border-[var(--bg-dark-container)] md:border-none w-full md:w-auto"
+                        >
+                            <!-- Progress Bar -->
+                            <div class="flex flex-col items-start md:items-end gap-1.5">
+                                <div class="flex items-center gap-1.5 text-sm">
+                      <span
+                          class="text-body-md font-bold text-on-surface dark:text-[var(--bg-dark-lite)]"
+                      >18 / 25</span
+                      >
+                                    <span
+                                        class="text-caption text-outline dark:text-[var(--bg-dark-sub)] font-medium"
+                                    >Booked</span
+                                    >
+                                </div>
+                                <div
+                                    class="w-24 bg-outline-variant/30 dark:bg-[var(--bg-dark-container)] h-1.5 rounded-full overflow-hidden"
+                                >
+                                    <div
+                                        class="bg-secondary dark:bg-indigo-500 h-full w-[72%] rounded-full"
+                                    ></div>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons Container -->
+                            <div class="flex items-center gap-2 relative">
+                                <button
+                                    id="addBtn"
+                                    class="flex items-center justify-center gap-1.5 bg-surface dark:bg-[var(--bg-dark-container)] border border-outline dark:border-indigo-500/30 text-on-surface dark:text-[var(--bg-dark-lite)] font-bold px-4 py-2 rounded-xl hover:bg-on-surface hover:text-white dark:hover:bg-indigo-500 dark:hover:text-white transition-all text-sm shadow-sm hover:shadow"
+                                >
+                      <span class="material-symbols-outlined text-[18px]"
+                      >person_add</span
+                      >
+                                    <span>Add</span>
+                                </button>
+
+                                <button
+                                    id="menuBtn"
+                                    class="flex items-center justify-center p-2 bg-surface dark:bg-[var(--bg-dark-container)] border border-outline dark:border-indigo-500/30 text-on-surface dark:text-[var(--bg-dark-lite)] rounded-xl hover:bg-on-surface hover:text-white dark:hover:bg-indigo-500 dark:hover:text-white transition-all shadow-sm focus:outline-none"
+                                >
+                      <span class="material-symbols-outlined text-[20px]"
+                      >more_vert</span
+                      >
+                                </button>
+
+                                <!-- Popup Menu (Update & Delete) -->
+                                <div
+                                    id="popupMenu"
+                                    class="hidden absolute right-0 bottom-full mb-2 md:bottom-auto md:top-full md:mt-2 w-40 bg-white/90 dark:bg-[var(--bg-dark-card)]/90 backdrop-blur-md border border-outline/20 dark:border-indigo-500/30 rounded-xl shadow-xl z-50 overflow-hidden p-1.5 transition-all duration-200"
+                                >
+                                    <button
+                                        id="openUpdateBtn"
+                                        class="w-full flex items-center gap-2.5 px-3 py-2 text-sm font-semibold rounded-lg text-on-surface dark:text-[var(--bg-dark-lite)] hover:bg-surface-container dark:hover:bg-indigo-500/20 text-left transition-all duration-150 group"
+                                    >
+                        <span
+                            class="material-symbols-outlined text-[18px] text-outline group-hover:text-primary dark:group-hover:text-indigo-400 transition-colors"
+                        >edit</span
+                        >
+                                        <span>Update</span>
+                                    </button>
+                                    <button
+                                        id="openDeleteBtn"
+                                        class="w-full flex items-center gap-2.5 px-3 py-2 text-sm font-semibold rounded-lg text-red-500 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 text-left transition-all duration-150 group"
+                                    >
+                        <span
+                            class="material-symbols-outlined text-[18px] text-red-400 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors"
+                        >delete</span
+                        >
+                                        <span>Delete</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================= -->
+                <!-- 1. Add Member Modal form -->
+                <!-- ============================================= -->
+                <div
+                    id="addMemberModal"
+                    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 dark:bg-black/70 backdrop-blur-sm transition-all"
+                >
+                    <div
+                        id="addModalContent"
+                        class="navSwitch:!w-[40%] navSwitch:!max-w-none w-full max-w-md bg-white dark:bg-[var(--bg-dark-card)] border border-outline/20 dark:border-indigo-500/30 rounded-2xl shadow-2xl p-6 transform scale-95 transition-all duration-300"
+                    >
+                        <div class="flex items-center justify-between mb-4">
+                            <h3
+                                class="text-lg font-bold text-on-surface dark:text-[var(--bg-dark-lite)] flex items-center gap-2"
+                            >
+                    <span
+                        class="material-symbols-outlined text-primary dark:text-indigo-400"
+                    >group_add</span
+                    >
+                                Add New Member
+                            </h3>
+                            <button
+                                onclick="closeModal('addMemberModal', 'addModalContent')"
+                                class="text-outline hover:text-on-surface dark:text-[var(--bg-dark-sub)] dark:hover:text-[var(--bg-dark-lite)] transition-colors"
+                            >
+                                <span class="material-symbols-outlined">close</span>
+                            </button>
+                        </div>
+                        <form
+                            onsubmit="
+                    event.preventDefault();
+                    closeModal('addMemberModal', 'addModalContent');
+                  "
+                            class="space-y-4"
+                        >
+                            <div>
+                                <label
+                                    class="block text-sm font-semibold text-outline dark:text-[var(--bg-dark-sub)] mb-1.5"
+                                >User Email Address</label
+                                >
+                                <input
+                                    type="email"
+                                    required
+                                    placeholder="example@domain.com"
+                                    class="w-full px-3 py-2.5 rounded-xl border border-outline/40 bg-surface dark:bg-[var(--bg-dark-mincards)] text-on-surface dark:text-[var(--bg-dark-lite)] placeholder-outline/50 focus:outline-none focus:border-primary dark:focus:border-indigo-500 text-sm transition-all"
+                                />
+                            </div>
+                            <div class="flex items-center justify-end gap-3 pt-2">
+                                <button
+                                    type="button"
+                                    onclick="closeModal('addMemberModal', 'addModalContent')"
+                                    class="px-4 py-2 text-sm font-bold text-outline hover:text-on-surface dark:text-[var(--bg-dark-sub)] dark:hover:text-[var(--bg-dark-lite)] transition-all"
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    type="submit"
+                                    class="bg-primary dark:bg-indigo-500 text-white font-bold px-5 py-2.5 rounded-xl hover:bg-opacity-90 dark:hover:bg-indigo-600 transition-all text-sm shadow-md"
+                                >
+                                    Add Member
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div
+                    id="updateSessionModal"
+                    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 dark:bg-black/70 backdrop-blur-sm transition-all"
+                >
+                    <div
+                        id="updateModalContent"
+                        class="navSwitch:!w-[40%] navSwitch:!max-w-none w-full max-w-md bg-white dark:bg-[var(--bg-dark-card)] border border-outline/20 dark:border-indigo-500/30 rounded-2xl shadow-2xl p-6 transform scale-95 transition-all duration-300"
+                    >
+                        <div class="flex items-center justify-between mb-4">
+                            <h3
+                                class="text-lg font-bold text-on-surface dark:text-[var(--bg-dark-lite)] flex items-center gap-2"
+                            >
+                    <span
+                        class="material-symbols-outlined text-primary dark:text-indigo-400"
+                    >edit_calendar</span
+                    >
+                                Update Session Info
+                            </h3>
+                            <button
+                                onclick="
+                      closeModal('updateSessionModal', 'updateModalContent')
+                    "
+                                class="text-outline hover:text-on-surface dark:text-[var(--bg-dark-sub)] dark:hover:text-[var(--bg-dark-lite)] transition-colors"
+                            >
+                                <span class="material-symbols-outlined">close</span>
+                            </button>
+                        </div>
+
+                        <form
+                            id="updateForm"
+                            onsubmit="
+                    event.preventDefault();
+                    saveUpdateData();
+                  "
+                            class="space-y-4"
+                        >
+                            <div>
+                                <label
+                                    class="block text-sm font-semibold text-outline dark:text-[var(--bg-dark-sub)] mb-1.5"
+                                >Trainer Name</label
+                                >
+                                <input
+                                    type="text"
+                                    id="inputTrainer"
+                                    required
+                                    class="w-full px-3 py-2.5 rounded-xl border border-outline/40 bg-surface dark:bg-[var(--bg-dark-mincards)] text-on-surface dark:text-[var(--bg-dark-lite)] focus:outline-none focus:border-primary dark:focus:border-indigo-500 text-sm transition-all"
+                                />
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-sm font-semibold text-outline dark:text-[var(--bg-dark-sub)] mb-1.5"
+                                >Location / Studio</label
+                                >
+                                <input
+                                    type="text"
+                                    id="inputLocation"
+                                    required
+                                    class="w-full px-3 py-2.5 rounded-xl border border-outline/40 bg-surface dark:bg-[var(--bg-dark-mincards)] text-on-surface dark:text-[var(--bg-dark-lite)] focus:outline-none focus:border-primary dark:focus:border-indigo-500 text-sm transition-all"
+                                />
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label
+                                        class="block text-sm font-semibold text-outline dark:text-[var(--bg-dark-sub)] mb-1.5"
+                                    >Start Time</label
+                                    >
+                                    <input
+                                        type="text"
+                                        id="inputTime"
+                                        placeholder="e.g. 08:00"
+                                        required
+                                        class="w-full px-3 py-2.5 rounded-xl border border-outline/40 bg-surface dark:bg-[var(--bg-dark-mincards)] text-on-surface dark:text-[var(--bg-dark-lite)] focus:outline-none focus:border-primary dark:focus:border-indigo-500 text-sm transition-all"
+                                    />
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-sm font-semibold text-outline dark:text-[var(--bg-dark-sub)] mb-1.5"
+                                    >Period</label
+                                    >
+                                    <select
+                                        id="inputAmpm"
+                                        class="w-full px-3 py-2.5 rounded-xl border border-outline/40 bg-surface dark:bg-[var(--bg-dark-mincards)] text-on-surface dark:text-[var(--bg-dark-lite)] focus:outline-none focus:border-primary dark:focus:border-indigo-500 text-sm transition-all"
+                                    >
+                                        <option value="AM">AM</option>
+                                        <option value="PM">PM</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-end gap-3 pt-2">
+                                <button
+                                    type="button"
+                                    onclick="
+                        closeModal('updateSessionModal', 'updateModalContent')
+                      "
+                                    class="px-4 py-2 text-sm font-bold text-outline hover:text-on-surface dark:text-[var(--bg-dark-sub)] dark:hover:text-[var(--bg-dark-lite)] transition-all"
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    type="submit"
+                                    class="bg-primary dark:bg-indigo-500 text-white font-bold px-5 py-2.5 rounded-xl hover:bg-opacity-90 dark:hover:bg-indigo-600 transition-all text-sm shadow-md"
+                                >
+                                    Save Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div
+                    id="deleteConfirmModal"
+                    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 dark:bg-black/70 backdrop-blur-sm transition-all"
+                >
+                    <div
+                        id="deleteModalContent"
+                        class="w-full max-w-sm bg-white dark:bg-[var(--bg-dark-card)] border border-outline/20 dark:border-indigo-500/30 rounded-2xl shadow-2xl p-6 transform scale-95 transition-all duration-300 text-center"
+                    >
+                        <div
+                            class="w-12 h-12 rounded-full bg-red-100 dark:bg-red-500/10 text-red-500 flex items-center justify-center mx-auto mb-3"
+                        >
+                  <span class="material-symbols-outlined text-2xl"
+                  >warning</span
+                  >
+                        </div>
+                        <h3
+                            class="text-lg font-bold text-on-surface dark:text-[var(--bg-dark-lite)] mb-2"
+                        >
+                            Delete Session
+                        </h3>
+                        <p
+                            class="text-sm text-outline dark:text-[var(--bg-dark-sub)] mb-5"
+                        >
+                            Are you sure you wanna delete this session?
+                        </p>
+
+                        <div class="flex items-center justify-center gap-3">
+                            <button
+                                onclick="
+                      closeModal('deleteConfirmModal', 'deleteModalContent')
+                    "
+                                class="w-1/2 py-2.5 text-sm font-bold border border-outline/30 rounded-xl text-outline hover:text-on-surface dark:text-[var(--bg-dark-sub)] dark:hover:text-[var(--bg-dark-lite)] transition-all"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                onclick="
+                      closeModal('deleteConfirmModal', 'deleteModalContent');
+                      alert('Session Deleted Successfully!');
+                    "
+                                class="w-1/2 py-2.5 text-sm font-bold bg-red-500 hover:bg-red-600 text-white rounded-xl transition-all shadow-md"
+                            >
+                                Yes, Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yoga card -->
+                <div
+                    class="bento-item glass-card p-5 lg:p-6 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center gap-5 border-l-4 border-l-tertiary bg-white dark:bg-[var(--bg-dark-card)] dark:border-l-indigo-500 shadow-sm transition-all hover:shadow-md"
+                >
+                    <div
+                        class="flex sm:flex-col items-center justify-center min-w-[80px] w-full sm:w-auto py-2.5 bg-surface-container dark:bg-[var(--bg-dark-mincards)] rounded-xl gap-2 sm:gap-0"
+                    >
+                        <p
+                            class="font-bold text-primary dark:text-[var(--bg-dark-title)] text-lg sm:text-base"
+                        >
+                            09:30
+                        </p>
+                        <p
+                            class="text-caption text-outline dark:text-[var(--bg-dark-sub)] font-medium"
+                        >
+                            AM
+                        </p>
+                    </div>
+
+                    <div
+                        class="flex-grow w-full flex flex-col md:flex-row md:items-center justify-between gap-4"
+                    >
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                    <span
+                        class="px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container dark:bg-indigo-500/20 dark:text-indigo-300 text-[11px] font-bold uppercase tracking-wider"
+                    >
+                      Yoga
+                    </span>
+                                <h4
+                                    class="text-body-lg font-bold text-on-surface dark:text-[var(--bg-dark-lite)]"
+                                >
+                                    Vinyasa Flow & Mindfulness
+                                </h4>
+                            </div>
+
+                            <div
+                                class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-on-surface-variant dark:text-[var(--bg-dark-sub)] text-sm"
+                            >
+                                <div class="flex items-center gap-1">
+                      <span
+                          class="material-symbols-outlined text-[18px] text-outline dark:text-indigo-400"
+                      >person</span
+                      >
+                                    <span class="text-body-md font-medium"
+                                    >Sarah Jenkins</span
+                                    >
+                                </div>
+                                <div class="flex items-center gap-1">
+                      <span
+                          class="material-symbols-outlined text-[18px] text-outline dark:text-indigo-400"
+                      >location_on</span
+                      >
+                                    <span class="text-body-md font-medium">Zen Room</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="flex flex-row md:flex-row items-center justify-between md:justify-end gap-6 pt-3 md:pt-0 border-t border-dashed border-outline-variant/50 dark:border-[var(--bg-dark-container)] md:border-none"
+                        >
+                            <div class="flex flex-col items-start md:items-end gap-1.5">
+                                <div class="flex items-center gap-1.5 text-sm">
+                      <span
+                          class="text-body-md font-bold text-on-surface dark:text-[var(--bg-dark-lite)]"
+                      >12 / 15</span
+                      >
+                                    <span
+                                        class="text-caption text-outline dark:text-[var(--bg-dark-sub)] font-medium"
+                                    >Booked</span
+                                    >
+                                </div>
+                                <div
+                                    class="w-28 bg-outline-variant/30 dark:bg-[var(--bg-dark-container)] h-1.5 rounded-full overflow-hidden"
+                                >
+                                    <div
+                                        class="bg-tertiary dark:bg-indigo-500 h-full w-[80%] rounded-full"
+                                    ></div>
+                                </div>
+                            </div>
+
+                            <button
+                                class="bg-surface dark:bg-[var(--bg-dark-container)] border border-outline dark:border-indigo-500/30 text-on-surface dark:text-[var(--bg-dark-lite)] font-bold px-5 py-2 rounded-xl hover:bg-on-surface hover:text-white dark:hover:bg-indigo-500 dark:hover:text-white transition-all text-sm shadow-sm hover:shadow"
+                            >
+                                Book
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Boxing Card -->
+                <div
+                    class="bento-item glass-card p-5 lg:p-6 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center gap-5 border-l-4 border-l-primary bg-white dark:bg-[var(--bg-dark-card)] dark:border-l-indigo-500 shadow-sm transition-all hover:shadow-md"
+                >
+                    <div
+                        class="flex sm:flex-col items-center justify-center min-w-[80px] w-full sm:w-auto py-2.5 bg-surface-container dark:bg-[var(--bg-dark-mincards)] rounded-xl gap-2 sm:gap-0"
+                    >
+                        <p
+                            class="font-bold text-primary dark:text-[var(--bg-dark-title)] text-lg sm:text-base"
+                        >
+                            11:00
+                        </p>
+                        <p
+                            class="text-caption text-outline dark:text-[var(--bg-dark-sub)] font-medium"
+                        >
+                            AM
+                        </p>
+                    </div>
+
+                    <div
+                        class="flex-grow w-full flex flex-col md:flex-row md:items-center justify-between gap-4"
+                    >
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                    <span
+                        class="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary dark:bg-indigo-500/20 dark:text-indigo-300 text-[11px] font-bold uppercase tracking-wider"
+                    >
+                      Boxing
+                    </span>
+                                <h4
+                                    class="text-body-lg font-bold text-on-surface dark:text-[var(--bg-dark-lite)]"
+                                >
+                                    Heavy Bag Technique
+                                </h4>
+                            </div>
+
+                            <div
+                                class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-on-surface-variant dark:text-[var(--bg-dark-sub)] text-sm"
+                            >
+                                <div class="flex items-center gap-1">
+                      <span
+                          class="material-symbols-outlined text-[18px] text-outline dark:text-indigo-400"
+                      >person</span
+                      >
+                                    <span class="text-body-md font-medium"
+                                    >Marcus 'Titan' Miller</span
+                                    >
+                                </div>
+                                <div class="flex items-center gap-1">
+                      <span
+                          class="material-symbols-outlined text-[18px] text-outline dark:text-indigo-400"
+                      >location_on</span
+                      >
+                                    <span class="text-body-md font-medium">Boxing Ring</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="flex flex-row md:flex-row items-center justify-between md:justify-end gap-6 pt-3 md:pt-0 border-t border-dashed border-outline-variant/50 dark:border-[var(--bg-dark-container)] md:border-none"
+                        >
+                            <div class="flex flex-col items-start md:items-end gap-1.5">
+                                <div class="flex items-center gap-1.5 text-sm">
+                      <span
+                          class="text-body-md font-bold text-on-surface dark:text-[var(--bg-dark-lite)]"
+                      >22 / 24</span
+                      >
+                                    <span
+                                        class="text-caption text-outline dark:text-[var(--bg-dark-sub)] font-medium"
+                                    >Booked</span
+                                    >
+                                </div>
+                                <div
+                                    class="w-28 bg-outline-variant/30 dark:bg-[var(--bg-dark-container)] h-1.5 rounded-full overflow-hidden"
+                                >
+                                    <div
+                                        class="bg-primary dark:bg-indigo-500 h-full w-[92%] rounded-full"
+                                    ></div>
+                                </div>
+                            </div>
+
+                            <button
+                                class="bg-surface dark:bg-[var(--bg-dark-container)] border border-outline dark:border-indigo-500/30 text-on-surface dark:text-[var(--bg-dark-lite)] font-bold px-5 py-2 rounded-xl hover:bg-on-surface hover:text-white dark:hover:bg-indigo-500 dark:hover:text-white transition-all text-sm shadow-sm hover:shadow"
+                            >
+                                Book
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Olympic Lifting Card -->
+                <div
+                    class="bento-item glass-card p-5 lg:p-6 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center gap-5 border-l-4 border-l-secondary bg-white dark:bg-[var(--bg-dark-card)] dark:border-l-indigo-500 shadow-sm transition-all hover:shadow-md"
+                >
+                    <div
+                        class="flex sm:flex-col items-center justify-center min-w-[80px] w-full sm:w-auto py-2.5 bg-surface-container dark:bg-[var(--bg-dark-mincards)] rounded-xl gap-2 sm:gap-0"
+                    >
+                        <p
+                            class="font-bold text-primary dark:text-[var(--bg-dark-title)] text-lg sm:text-base"
+                        >
+                            02:00
+                        </p>
+                        <p
+                            class="text-caption text-outline dark:text-[var(--bg-dark-sub)] font-medium"
+                        >
+                            PM
+                        </p>
+                    </div>
+
+                    <div
+                        class="flex-grow w-full flex flex-col md:flex-row md:items-center justify-between gap-4"
+                    >
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                    <span
+                        class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container dark:bg-indigo-500/20 dark:text-indigo-300 text-[11px] font-bold uppercase tracking-wider"
+                    >
+                      CrossFit
+                    </span>
+                                <h4
+                                    class="text-body-lg font-bold text-on-surface dark:text-[var(--bg-dark-lite)]"
+                                >
+                                    Olympic Lifting Basics
+                                </h4>
+                            </div>
+
+                            <div
+                                class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-on-surface-variant dark:text-[var(--bg-dark-sub)] text-sm"
+                            >
+                                <div class="flex items-center gap-1">
+                      <span
+                          class="material-symbols-outlined text-[18px] text-outline dark:text-indigo-400"
+                      >person</span
+                      >
+                                    <span class="text-body-md font-medium"
+                                    >Elena Rodriguez</span
+                                    >
+                                </div>
+                                <div class="flex items-center gap-1">
+                      <span
+                          class="material-symbols-outlined text-[18px] text-outline dark:text-indigo-400"
+                      >location_on</span
+                      >
+                                    <span class="text-body-md font-medium">Studio B</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="flex flex-row md:flex-row items-center justify-between md:justify-end gap-6 pt-3 md:pt-0 border-t border-dashed border-outline-variant/50 dark:border-[var(--bg-dark-container)] md:border-none"
+                        >
+                            <div class="flex flex-col items-start md:items-end gap-1.5">
+                                <div class="flex items-center gap-1.5 text-sm">
+                      <span
+                          class="text-body-md font-bold text-on-surface dark:text-[var(--bg-dark-lite)]"
+                      >08 / 20</span
+                      >
+                                    <span
+                                        class="text-caption text-outline dark:text-[var(--bg-dark-sub)] font-medium"
+                                    >Booked</span
+                                    >
+                                </div>
+                                <div
+                                    class="w-28 bg-outline-variant/30 dark:bg-[var(--bg-dark-container)] h-1.5 rounded-full overflow-hidden"
+                                >
+                                    <div
+                                        class="bg-secondary dark:bg-indigo-500 h-full w-[40%] rounded-full"
+                                    ></div>
+                                </div>
+                            </div>
+
+                            <button
+                                class="bg-surface dark:bg-[var(--bg-dark-container)] border border-outline dark:border-indigo-500/30 text-on-surface dark:text-[var(--bg-dark-lite)] font-bold px-5 py-2 rounded-xl hover:bg-on-surface hover:text-white dark:hover:bg-indigo-500 dark:hover:text-white transition-all text-sm shadow-sm hover:shadow"
+                            >
+                                Book
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Elite Trainers (static) Section -->
+                <div class="mt-gutter grid grid-cols-1 md:grid-cols-2 gap-gutter">
+                    <div
+                        class="bg-white dark:bg-[var(--bg-dark-card)] border border-outline-variant/30 dark:border-indigo-500/20 rounded-2xl p-5 lg:p-6 flex flex-col md:flex-row items-center text-center md:text-left gap-4 transition-all hover:shadow-sm"
+                    >
+                        <img
+                            alt="Trainer Marcus"
+                            class="w-20 h-20 rounded-xl object-cover shadow-sm"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv3KL1VE9GyNZGCj9hPGABbe0D7GVM8IW3h-uohruyxeqsTUyp9hZiLPv5Hqc9KOYf1NOhGbp_iBd_JsgqEBPdFSSUrHgkVQj2h0eeOK6is5VSlrkAfm77uTd8_4MRLLNS1P_JBCVD-MW5mkP0PlX7ztfh4KecKjCHhnyjLhCZkm-azcbqgy9S0xeIFhkbnDR01QzaP_3sqVOXiWKpSxdZBq2siTOInLtPfrWBFiuZw07F4Ej3Ksy0SmeZgxLiq8BU-G6C5FzVbAF3"
+                        />
+                        <div class="flex flex-col items-center md:items-start w-full">
+                            <p
+                                class="font-bold text-on-surface dark:text-[var(--bg-dark-lite)] text-base lg:text-lg"
+                            >
+                                Marcus 'Titan' Miller
+                            </p>
+                            <p
+                                class="text-caption text-outline dark:text-[var(--bg-dark-sub)] mb-2"
+                            >
+                                Elite Boxing Specialist
+                            </p>
+                            <div class="flex gap-0.5 justify-center md:justify-start">
+                    <span
+                        class="material-symbols-outlined text-secondary dark:text-indigo-400 text-[18px]"
+                        style="font-variation-settings: 'FILL' 1;"
+                    >star</span
+                    >
+                                <span
+                                    class="material-symbols-outlined text-secondary dark:text-indigo-400 text-[18px]"
+                                    style="font-variation-settings: 'FILL' 1;"
+                                >star</span
+                                >
+                                <span
+                                    class="material-symbols-outlined text-secondary dark:text-indigo-400 text-[18px]"
+                                    style="font-variation-settings: 'FILL' 1;"
+                                >star</span
+                                >
+                                <span
+                                    class="material-symbols-outlined text-secondary dark:text-indigo-400 text-[18px]"
+                                    style="font-variation-settings: 'FILL' 1;"
+                                >star</span
+                                >
+                                <span
+                                    class="material-symbols-outlined text-secondary dark:text-indigo-400 text-[18px]"
+                                    style="font-variation-settings: 'FILL' 1;"
+                                >star</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white dark:bg-[var(--bg-dark-card)] border border-outline-variant/30 dark:border-indigo-500/20 rounded-2xl p-5 lg:p-6 flex flex-col md:flex-row items-center text-center md:text-left gap-4 transition-all hover:shadow-sm"
+                    >
+                        <img
+                            alt="Trainer Sarah"
+                            class="w-20 h-20 rounded-xl object-cover shadow-sm"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3IqG4jsQh7kDxTrdrGT--OLeVrQE7WnszfvNpdxoWqAfH9t0rdA2XhYDuVXTfYAb_PchDbnyFC3UV_py2NhIMlDfSApPo_PXoYqflOPYj359pVhj3qEZGQRd19qkPxthqmQsHMoJ6Y8VoSh1OlxQuNTe40xopJUJkMgt4pgJrPwumbGCW-DXPhM4-IVXYQyiYiWJJJnXQdFQdzvGSDRiuQcFXiKe50S2xqoy9jCFsnTrq9xWCpp6LpdyKVQLewF1Qzi30xvzSXLAZ"
+                        />
+                        <div class="flex flex-col items-center md:items-start w-full">
+                            <p
+                                class="font-bold text-on-surface dark:text-[var(--bg-dark-lite)] text-base lg:text-lg"
+                            >
+                                Sarah Jenkins
+                            </p>
+                            <p
+                                class="text-caption text-outline dark:text-[var(--bg-dark-sub)] mb-2"
+                            >
+                                Lead Yoga Practitioner
+                            </p>
+                            <div class="flex gap-0.5 justify-center md:justify-start">
+                    <span
+                        class="material-symbols-outlined text-secondary dark:text-indigo-400 text-[18px]"
+                        style="font-variation-settings: 'FILL' 1;"
+                    >star</span
+                    >
+                                <span
+                                    class="material-symbols-outlined text-secondary dark:text-indigo-400 text-[18px]"
+                                    style="font-variation-settings: 'FILL' 1;"
+                                >star</span
+                                >
+                                <span
+                                    class="material-symbols-outlined text-secondary dark:text-indigo-400 text-[18px]"
+                                    style="font-variation-settings: 'FILL' 1;"
+                                >star</span
+                                >
+                                <span
+                                    class="material-symbols-outlined text-secondary dark:text-indigo-400 text-[18px]"
+                                    style="font-variation-settings: 'FILL' 1;"
+                                >star</span
+                                >
+                                <span
+                                    class="material-symbols-outlined text-secondary dark:text-indigo-400 text-[18px]"
+                                    style="font-variation-settings: 'FILL' 1;"
+                                >star</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] | Peak Performance</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet"
+    />
+    <link rel="stylesheet" href="~/dist/output.css" asp-append-version="true" />
+    <!-- Material Icons -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet"
+    />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet"
+    />
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md overflow-x-hidden">
+
+<partial name="_nav" />
+<partial name="_header" />
+
+        @RenderBody()
+
+<script src="~/js/site.js" asp-append-version="true"></script>
+<script scr="https://unpkg.com/heroicons@2.0.18/dist/heroicons.js"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

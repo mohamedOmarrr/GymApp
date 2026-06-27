@@ -1,0 +1,761 @@
+﻿
+@{
+  ViewData["Title"] = "Trainers";
+}
+
+<!-- Trainer Page =====================================-->
+    <main
+      class="bg-surface dark:bg-dark-main py-6 navSwitch:py-10 w-full mx-auto pb-24  mt-14 navSwitch:mt-0 pl-0 navSwitch:pl-64"
+    >
+      <div class="container navSwitch:px-6">
+        <!-- Header -->
+        <div
+          class="flex flex-col large:flex-row large:justify-between justify-start items-start large:items-end mb-8 px-4 lg:px-0 gap-4"
+        >
+          <div>
+            <h3
+              class="text-3xl lg:text-4xl font-bold text-secondary-container mb-2"
+            >
+              Trainer Directory
+            </h3>
+            <p
+              class="text-sm lg:text-base text-on-surface-variant dark:text-dark-sub"
+            >
+              Connect with our elite performance coaches and manage schedules.
+            </p>
+          </div>
+        </div>
+
+        <!-- Search + mobile chips -->
+        <div class="px-4 mb-6">
+          <div class="relative mb-4 max-w-md">
+            <span
+              class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant"
+              >search</span
+            >
+            <input
+              id="searchInput"
+              type="text"
+              oninput="applyFilters()"
+              placeholder="Search trainers or specialties..."
+              class="w-full pl-12 pr-4 py-3 bg-surface-container-lowest dark:bg-dark-card border border-outline-variant rounded-xl text-sm focus:outline-none focus:border-primary text-on-surface dark:text-dark-title"
+            />
+          </div>
+
+          <div
+            id="chipRow"
+            class="flex gap-2 overflow-x-auto custom-scrollbar-container pb-2"
+          >
+            <button
+              onclick="setChipFilter(this, null)"
+              class="chip-btn px-5 py-2 bg-primary dark:bg-indigo-500 text-on-primary dark:text-white font-bold rounded-full text-xs whitespace-nowrap"
+            >
+              All Trainers
+            </button>
+            <!-- other specialty chips injected by JS below -->
+          </div>
+        </div>
+
+        <!-- Trainers Grid -->
+        <div
+          id="trainerGrid"
+          class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 px-4 lg:px-0 items-stretch"
+        >
+          <!-- Trainer: Marcus -->
+          <div
+            class="trainer-wrapper"
+            data-name="Marcus Thorne"
+            data-specialties="Boxing"
+          >
+            <div
+              class="trainer-card bg-surface-container-lowest dark:bg-dark-card rounded-2xl border border-outline-variant/30 shadow-sm flex flex-row sm:flex-col p-4 sm:p-0 border-l-[4px] sm:border-l-0 sm:border-t-[4px] border-primary"
+            >
+              <div
+                class="relative h-24 w-24 sm:h-64 sm:w-full rounded-xl sm:rounded-none sm:rounded-t-2xl overflow-hidden flex-shrink-0 my-auto sm:my-0"
+              >
+                <img
+                  class="w-full h-full object-cover"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuA781UNMuCB00N8lk_HDjMB6YWS1CIl6XpxeHoPVmN8JKOUftdOQxuSto6PyHA0Vr1_rSbaLlhhtD1UIaf0R6wPw4G8kgmuU-xvybdesln1j-m0RvAzChcY79onJYZdJfyN8IahTsOJcL1YrNr3fwmwOdrpVKykUkZtqicAybX_Zdvf2n6B6E-CNmp1N6SS4LoEdTTUFEjSE1-xpTuAkZeKhKwu7jWRRENMb1c428jU-7KeqCya5Zd1nT2mwY647fRd2LIaZje9vm7w"
+                  alt="Marcus Thorne"
+                />
+              </div>
+              <div class="pl-4 sm:p-5 flex flex-col flex-1">
+                <div class="flex justify-between items-start mb-2">
+                  <div>
+                    <h4
+                      class="text-lg font-bold text-on-surface dark:text-dark-title"
+                    >
+                      Marcus Thorne
+                    </h4>
+                  </div>
+                  <div class="relative">
+                    <button
+                      type="button"
+                      onclick="toggleContact(event, this)"
+                      class="h-10 w-10 flex items-center justify-center rounded-full bg-primary/10 dark:bg-indigo-300 text-primary hover:text-primary-container transition-colors duration-200"
+                    >
+                      <span class="material-symbols-outlined text-lg"
+                        >chat</span
+                      >
+                    </button>
+                    <div
+                      class="contact-panel hidden absolute right-0 top-full mt-2 sm:right-full sm:top-0 sm:mt-0 sm:mr-2 z-20 w-fit bg-surface-container-lowest dark:bg-indigo-300 border border-outline-variant/30 rounded-xl shadow-lg p-3"
+                    >
+                      <div class="flex flex-col gap-2 whitespace-nowrap">
+                        <button
+                          type="button"
+                          onclick="copyText('Marcous@gmail.com', this)"
+                          class="flex items-center gap-2 text-xs text-on-surface dark:text-dark-main hover:text-primary transition-colors w-full"
+                        >
+                          <span class="material-symbols-outlined text-base"
+                            >mail</span
+                          ><span class="truncate">Marcous@gmail.com</span
+                          ><span
+                            class="material-symbols-outlined text-sm mr-auto"
+                            >content_copy</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          onclick="copyText('+20 100 123 4567', this)"
+                          class="flex items-center gap-2 text-xs text-on-surface dark:text-dark-main hover:text-primary transition-colors w-full"
+                        >
+                          <span class="material-symbols-outlined text-base"
+                            >call</span
+                          ><span class="truncate">+20 100 123 4567</span
+                          ><span
+                            class="material-symbols-outlined text-sm mr-auto"
+                            >content_copy</span
+                          >
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span
+                    class="px-2.5 py-1 bg-surface-container-high dark:bg-indigo-500/60 text-on-surface-variant dark:text-dark-sub text-xs rounded-md sm:rounded-full font-medium"
+                    >Boxing</span
+                  >
+                </div>
+                <div class="mt-auto space-y-4">
+                  <div
+                    class="flex items-center text-xs text-on-surface-variant border-t border-outline-variant/20 pt-4"
+                  >
+                    <span class="flex items-center gap-1">
+                      <span
+                        class="material-symbols-outlined text-base dark:text-dark-sub"
+                        >event_available</span
+                      >
+                      <span class="dark:text-dark-sub"
+                        >joined in
+                        <span class="font-bold text-orange-700"
+                          >12/11/2022</span
+                        ></span
+                      >
+                    </span>
+                  </div>
+                  <button
+                    onclick="openSchedule('marcus')"
+                    class="w-full py-2.5 bg-primary dark:bg-indigo-500 dark:hover:bg-indigo-600 text-on-primary dark:text-white rounded-lg font-bold hover:bg-primary-container transition-all flex items-center justify-center gap-2 group text-sm"
+                  >
+                    View Schedule
+                    <span
+                      class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform"
+                      >arrow_forward</span
+                    >
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trainer: Elena -->
+          <div
+            class="trainer-wrapper"
+            data-name="Elena Rodriguez"
+            data-specialties="Yoga,Mobility,Rehab"
+          >
+            <div
+              class="trainer-card bg-surface-container-lowest dark:bg-dark-card rounded-2xl border border-outline-variant/30 shadow-sm flex flex-row sm:flex-col p-4 sm:p-0 border-l-[4px] sm:border-l-0 sm:border-t-[4px] border-tertiary"
+            >
+              <div
+                class="relative h-24 w-24 sm:h-64 sm:w-full rounded-xl sm:rounded-none sm:rounded-t-2xl overflow-hidden flex-shrink-0 my-auto sm:my-0"
+              >
+                <img
+                  class="w-full h-full object-cover"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAD_xqP21ukyQy5DnID1IlmegpFeO7y-scz16rtOn11kmx-wImbHtRqfhTRNXD56a7F4p3tsgWa8HxjBEPj2MiJuxqdl0DC0D2aNwzRqRtPksqx5XFtPPPZS7hVU51TZUOfgxyZsjTt8d69nwmcww0ORLH2WnpJ86kFhQJvcKtglfIgeAX8jf7ZCkLZtou_dk706p2HmyhEPc1hwrXTeUusYXcZ44mwyvTFp8M7_KKMkJ8BABWmVSaDcD3ekWRUouN5_lRnZKsFEePi"
+                  alt="Elena Rodriguez"
+                />
+              </div>
+              <div class="pl-4 sm:p-5 flex flex-col flex-1">
+                <div class="flex justify-between items-start mb-2">
+                  <div>
+                    <h4
+                      class="text-lg font-bold text-on-surface dark:text-dark-title"
+                    >
+                      Elena Rodriguez
+                    </h4>
+                    <p
+                      class="text-[10px] font-normal text-tertiary dark:text-dark-sub mt-0.5"
+                    >
+                      Mobility Expert
+                    </p>
+                  </div>
+                  <div
+                    class="hidden sm:flex h-8 w-8 rounded-full bg-tertiary/10 items-center justify-center text-tertiary"
+                  >
+                    <span class="material-symbols-outlined text-lg">eco</span>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span
+                    class="px-2.5 py-1 bg-surface-container-high dark:bg-dark-lite text-on-surface-variant text-xs rounded-md sm:rounded-full font-medium"
+                    >Yoga</span
+                  >
+                  <span
+                    class="px-2.5 py-1 bg-surface-container-high dark:bg-dark-lite text-on-surface-variant text-xs rounded-md sm:rounded-full font-medium"
+                    >Mobility</span
+                  >
+                  <span
+                    class="px-2.5 py-1 bg-surface-container-high dark:bg-dark-lite text-on-surface-variant text-xs rounded-md sm:rounded-full font-medium"
+                    >Rehab</span
+                  >
+                </div>
+                <div class="mt-auto space-y-4">
+                  <div
+                    class="flex justify-between items-center text-xs text-on-surface-variant border-t border-outline-variant/20 pt-4"
+                  >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >event_available</span
+                      >4 Slots Left</span
+                    >
+                  </div>
+                  <button
+                    onclick="openSchedule('elena')"
+                    class="w-full py-2.5 bg-primary dark:bg-indigo-500 dark:hover:bg-indigo-600 text-on-primary dark:text-white rounded-lg font-bold hover:bg-primary-container transition-all flex items-center justify-center gap-2 group text-sm"
+                  >
+                    View Schedule
+                    <span
+                      class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform"
+                      >arrow_forward</span
+                    >
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trainer: Jackson -->
+          <div
+            class="trainer-wrapper"
+            data-name="Jackson Reed"
+            data-specialties="CrossFit,Powerlifting,Olympic"
+          >
+            <div
+              class="trainer-card bg-surface-container-lowest dark:bg-dark-card rounded-2xl border border-outline-variant/30 shadow-sm flex flex-row sm:flex-col p-4 sm:p-0 border-l-[4px] sm:border-l-0 sm:border-t-[4px] border-secondary"
+            >
+              <div
+                class="relative h-24 w-24 sm:h-64 sm:w-full rounded-xl sm:rounded-none sm:rounded-t-2xl overflow-hidden flex-shrink-0 my-auto sm:my-0"
+              >
+                <img
+                  class="w-full h-full object-cover"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7lST24UFepHjJ-xLiHU2rMZpmj28vBlcqUIKGJ62hFR0-Cj3D9-P3HT_LPJRRurBYA_tnG-1pTGnAPWl3DhgJcUhuO41Wb9tJO1pnqKcZQ8jvZBW2EEGMeYNO87RRh-vlS55TpZlvzSj9kunn6T4npqyViMBAMf1bNGC-Kzz98TpXj6ex1YGIA1IUAmC1AxzIRy3vpgNDl1Mwj1N7oob8YGPUB6FXL53-J9nSDAOZJppb7Db-07P37MCsiLhWb32VZKCOJnMmzqcV"
+                  alt="Jackson Reed"
+                />
+              </div>
+              <div class="pl-4 sm:p-5 flex flex-col flex-1">
+                <div class="flex justify-between items-start mb-2">
+                  <div>
+                    <h4
+                      class="text-lg font-bold text-on-surface dark:text-dark-title"
+                    >
+                      Jackson Reed
+                    </h4>
+                    <p
+                      class="text-[10px] font-normal text-secondary dark:text-dark-sub mt-0.5"
+                    >
+                      Strength Coach
+                    </p>
+                  </div>
+                  <div
+                    class="hidden sm:flex h-8 w-8 rounded-full bg-secondary/10 items-center justify-center text-secondary"
+                  >
+                    <span class="material-symbols-outlined text-lg">bolt</span>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span
+                    class="px-2.5 py-1 bg-surface-container-high dark:bg-dark-lite text-on-surface-variant text-xs rounded-md sm:rounded-full font-medium"
+                    >CrossFit</span
+                  >
+                  <span
+                    class="px-2.5 py-1 bg-surface-container-high dark:bg-dark-lite text-on-surface-variant text-xs rounded-md sm:rounded-full font-medium"
+                    >Powerlifting</span
+                  >
+                  <span
+                    class="px-2.5 py-1 bg-surface-container-high dark:bg-dark-lite text-on-surface-variant text-xs rounded-md sm:rounded-full font-medium"
+                    >Olympic</span
+                  >
+                </div>
+                <div class="mt-auto space-y-4">
+                  <div
+                    class="flex justify-between items-center text-xs text-on-surface-variant border-t border-outline-variant/20 pt-4"
+                  >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >event_available</span
+                      >18 Slots Left</span
+                    >
+                  </div>
+                  <button
+                    onclick="openSchedule('jackson')"
+                    class="w-full py-2.5 bg-primary dark:bg-indigo-500 dark:hover:bg-indigo-600 text-on-primary dark:text-white rounded-lg font-bold hover:bg-primary-container transition-all flex items-center justify-center gap-2 group text-sm"
+                  >
+                    View Schedule
+                    <span
+                      class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform"
+                      >arrow_forward</span
+                    >
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trainer: Sarah -->
+          <div
+            class="trainer-wrapper"
+            data-name="Sarah Chen"
+            data-specialties="Running,Triathlon,Cardio"
+          >
+            <div
+              class="trainer-card bg-surface-container-lowest dark:bg-dark-card rounded-2xl border border-outline-variant/30 shadow-sm flex flex-row sm:flex-col p-4 sm:p-0 border-l-[4px] sm:border-l-0 sm:border-t-[4px] border-primary"
+            >
+              <div
+                class="relative h-24 w-24 sm:h-64 sm:w-full rounded-xl sm:rounded-none sm:rounded-t-2xl overflow-hidden flex-shrink-0 my-auto sm:my-0"
+              >
+                <img
+                  class="w-full h-full object-cover"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcO0Viph0bwFZhMKQWN72Nrk19A52LCMBtCkslHM18JTG7t6XSFIoxnNEiZhMra-pwjrVpdy-tBlcpYUwRsbPhmbZFs_6Qnvb695649_iCjEgUwHVq04lvkXqE5ak7sRkp1wx1cRlzaHQFRBanRgSzwdz8i4daXhuVymgc99VnNBBjHH0yxddAYT9FWZdbISVUdlT1gOoJ2LtnrvkPAQA1YB7P9eP7PpXQjHjmqvAML2w6K7MLkTA3ZhkpwyTDqan0-sWbzGPudWEY"
+                  alt="Sarah Chen"
+                />
+              </div>
+              <div class="pl-4 sm:p-5 flex flex-col flex-1">
+                <div class="flex justify-between items-start mb-2">
+                  <div>
+                    <h4
+                      class="text-lg font-bold text-on-surface dark:text-dark-title"
+                    >
+                      Sarah Chen
+                    </h4>
+                    <p
+                      class="text-[10px] font-normal text-primary dark:text-dark-sub mt-0.5"
+                    >
+                      Endurance Coach
+                    </p>
+                  </div>
+                  <div
+                    class="hidden sm:flex h-8 w-8 rounded-full bg-primary/10 items-center justify-center text-primary"
+                  >
+                    <span class="material-symbols-outlined text-lg">timer</span>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span
+                    class="px-2.5 py-1 bg-surface-container-high dark:bg-dark-lite text-on-surface-variant text-xs rounded-md sm:rounded-full font-medium"
+                    >Running</span
+                  >
+                  <span
+                    class="px-2.5 py-1 bg-surface-container-high dark:bg-dark-lite text-on-surface-variant text-xs rounded-md sm:rounded-full font-medium"
+                    >Triathlon</span
+                  >
+                  <span
+                    class="px-2.5 py-1 bg-surface-container-high dark:bg-dark-lite text-on-surface-variant text-xs rounded-md sm:rounded-full font-medium"
+                    >Cardio</span
+                  >
+                </div>
+                <div class="mt-auto space-y-4">
+                  <div
+                    class="flex justify-between items-center text-xs text-on-surface-variant border-t border-outline-variant/20 pt-4"
+                  >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >event_available</span
+                      >7 Slots Left</span
+                    >
+                  </div>
+                  <button
+                    onclick="openSchedule('sarah')"
+                    class="w-full py-2.5 bg-primary dark:bg-indigo-500 dark:hover:bg-indigo-600 text-on-primary dark:text-white rounded-lg font-bold hover:bg-primary-container transition-all flex items-center justify-center gap-2 group text-sm"
+                  >
+                    View Schedule
+                    <span
+                      class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform"
+                      >arrow_forward</span
+                    >
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trainer: David -->
+          <div
+            class="trainer-wrapper"
+            data-name="David Vance"
+            data-specialties="Kettlebell,Circuit,Mobility"
+          >
+            <div
+              class="trainer-card bg-surface-container-lowest dark:bg-dark-card rounded-2xl border border-outline-variant/30 shadow-sm flex flex-row sm:flex-col p-4 sm:p-0 border-l-[4px] sm:border-l-0 sm:border-t-[4px] border-tertiary"
+            >
+              <div
+                class="relative h-24 w-24 sm:h-64 sm:w-full rounded-xl sm:rounded-none sm:rounded-t-2xl overflow-hidden flex-shrink-0 my-auto sm:my-0"
+              >
+                <img
+                  class="w-full h-full object-cover"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz0vCuhgBhIBXArUmiMHbJw3LvSrEA5MAvYOWxX9lRAgXbvl7DMv0csLx9KT_bIfQ4WGb8R4scWI9PHKyEVvd2yxfTVhqRQEeRmNhGJt-hLjKOxs0swc3b4ScIZBp58QiLw9ANAUwMUHoVWvmPNMnDAS-TNS20vNfGKRccBF16-0mPEIX6Svv6_62TzPWERBujknUMWTcgpYvmctlCRGrxAQiZXGJovns6YGk0TBvrJ63A-7C9ezPfB0OqKUkR72B8a01uo9TbcH-b"
+                  alt="David Vance"
+                />
+              </div>
+              <div class="pl-4 sm:p-5 flex flex-col flex-1">
+                <div class="flex justify-between items-start mb-2">
+                  <div>
+                    <h4
+                      class="text-lg font-bold text-on-surface dark:text-dark-title"
+                    >
+                      David Vance
+                    </h4>
+                    <p
+                      class="text-[10px] font-normal text-tertiary dark:text-dark-sub mt-0.5"
+                    >
+                      Functional Coach
+                    </p>
+                  </div>
+                  <div
+                    class="hidden sm:flex h-8 w-8 rounded-full bg-tertiary/10 items-center justify-center text-tertiary"
+                  >
+                    <span class="material-symbols-outlined text-lg"
+                      >fitness_center</span
+                    >
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  <span
+                    class="px-2.5 py-1 bg-surface-container-high dark:bg-dark-lite text-on-surface-variant text-xs rounded-md sm:rounded-full font-medium"
+                    >Kettlebell</span
+                  >
+                  <span
+                    class="px-2.5 py-1 bg-surface-container-high dark:bg-dark-lite text-on-surface-variant text-xs rounded-md sm:rounded-full font-medium"
+                    >Circuit</span
+                  >
+                  <span
+                    class="px-2.5 py-1 bg-surface-container-high dark:bg-dark-lite text-on-surface-variant text-xs rounded-md sm:rounded-full font-medium"
+                    >Mobility</span
+                  >
+                </div>
+                <div class="mt-auto space-y-4">
+                  <div
+                    class="flex justify-between items-center text-xs text-on-surface-variant border-t border-outline-variant/20 pt-4"
+                  >
+                    <span class="flex items-center gap-1"
+                      ><span class="material-symbols-outlined text-base"
+                        >event_available</span
+                      >21 Slots Left</span
+                    >
+                  </div>
+                  <button
+                    onclick="openSchedule('david')"
+                    class="w-full py-2.5 bg-primary dark:bg-indigo-500 dark:hover:bg-indigo-600 text-on-primary dark:text-white rounded-lg font-bold hover:bg-primary-container transition-all flex items-center justify-center gap-2 group text-sm"
+                  >
+                    View Schedule
+                    <span
+                      class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform"
+                      >arrow_forward</span
+                    >
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expand the Team -->
+          <div class="trainer-wrapper" data-name="" data-specialties="">
+            <div
+              onclick="openOnboardForm()"
+              class="trainer-card w-full border-2 border-dashed border-outline-variant/60 rounded-2xl flex flex-col items-center justify-between p-6 text-center hover:bg-primary/5 transition-all cursor-pointer bg-surface-container-lowest/50 min-h-[140px]"
+            >
+              <div
+                class="flex-1 flex flex-row sm:flex-col items-center justify-start sm:justify-center w-full gap-4 sm:gap-2"
+              >
+                <div
+                  class="h-12 w-12 sm:h-16 sm:w-16 rounded-full bg-primary/10 flex items-center justify-center text-primary sm:mb-4 flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-xl sm:text-3xl"
+                    >person_add</span
+                  >
+                </div>
+                <div class="text-left sm:text-center">
+                  <h4
+                    class="text-base sm:text-lg text-on-surface dark:text-dark-title font-bold mb-1"
+                  >
+                    Expand the Team
+                  </h4>
+                  <p
+                    class="text-xs sm:text-sm text-on-surface-variant max-w-[240px]"
+                  >
+                    Ready to onboard a new elite trainer?
+                  </p>
+                </div>
+              </div>
+              <button
+                onclick="
+                  event.stopPropagation();
+                  openOnboardForm();
+                "
+                class="w-full mt-4 sm:mt-6 py-2.5 bg-primary/10 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-primary dark:text-white font-bold text-sm rounded-xl hover:bg-primary/20 transition-all"
+              >
+                Start Application
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p
+          id="noResults"
+          class="hidden text-center text-on-surface-variant dark:text-dark-sub py-12"
+        >
+          No trainers match your search.
+        </p>
+      </div>
+    </main>
+    <!-- ===================== Schedule Modal ===================== -->
+    <div
+      id="scheduleOverlay"
+      onclick="if (event.target === this) closeSchedule();"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+    >
+      <div
+        class="w-full max-w-md max-h-[80vh] flex flex-col bg-surface-container-lowest dark:bg-dark-card rounded-2xl shadow-xl overflow-hidden"
+      >
+        <div
+          class="flex items-center justify-between p-4 border-b border-outline-variant/30"
+        >
+          <div>
+            <h3
+              id="scheduleTrainerName"
+              class="font-bold text-on-surface dark:text-dark-title"
+            >
+              Schedule
+            </h3>
+            <p class="text-xs text-on-surface-variant dark:text-dark-sub">
+              All available sessions with this trainer
+            </p>
+          </div>
+          <button
+            onclick="closeSchedule()"
+            class="h-8 w-8 flex items-center justify-center rounded-full hover:bg-surface-container-high dark:hover:bg-dark-staticard text-on-surface-variant"
+          >
+            <span class="material-symbols-outlined text-lg">close</span>
+          </button>
+        </div>
+        <div id="scheduleList" class="overflow-y-auto p-4 space-y-3"></div>
+      </div>
+    </div>
+
+    <!-- ===================== Onboard Trainer Modal ===================== -->
+    <div
+      id="onboardOverlay"
+      onclick="if (event.target === this) closeOnboardForm();"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+    >
+      <div
+        class="w-full max-w-lg max-h-[90vh] flex flex-col bg-surface-container-lowest dark:bg-dark-card rounded-2xl shadow-xl overflow-hidden"
+      >
+        <div
+          class="flex items-center justify-between p-4 border-b border-outline-variant/30"
+        >
+          <div>
+            <h3 class="font-bold text-on-surface dark:text-dark-title">
+              Onboard Trainer
+            </h3>
+            <p class="text-xs text-on-surface-variant dark:text-dark-sub">
+              Add a new coach to the directory
+            </p>
+          </div>
+          <button
+            onclick="closeOnboardForm()"
+            class="h-8 w-8 flex items-center justify-center rounded-full hover:bg-surface-container-high dark:hover:bg-dark-staticard text-on-surface-variant"
+          >
+            <span class="material-symbols-outlined text-lg">close</span>
+          </button>
+        </div>
+
+        <form
+          id="onboardForm"
+          onsubmit="submitOnboardForm(event)"
+          class="overflow-y-auto p-5 space-y-5"
+        >
+          <!-- Photo -->
+          <div class="flex items-center gap-4">
+            <div
+              class="relative h-20 w-20 rounded-full overflow-hidden bg-surface-container-high dark:bg-dark-staticard flex items-center justify-center flex-shrink-0"
+            >
+              <img
+                id="photoPreview"
+                class="hidden w-full h-full object-cover"
+              />
+              <span
+                id="photoPlaceholder"
+                class="material-symbols-outlined text-3xl text-on-surface-variant"
+                >person</span
+              >
+            </div>
+            <div>
+              <label
+                class="block text-xs font-bold text-on-surface dark:text-dark-title mb-1"
+                >Trainer photo</label
+              >
+              <input
+                type="file"
+                name="photo"
+                accept="image/*"
+                onchange="previewPhoto(event)"
+                class="text-xs text-on-surface-variant dark:text-dark-sub file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-primary/10 file:text-primary file:text-xs file:font-semibold hover:file:bg-primary/20"
+              />
+            </div>
+          </div>
+
+          <!-- Name -->
+          <div>
+            <label
+              class="block text-xs font-bold text-on-surface dark:text-dark-title mb-1"
+              >Full name</label
+            >
+            <input
+              required
+              type="text"
+              name="name"
+              placeholder="e.g. Marcus Thorne"
+              class="w-full px-4 py-2.5 bg-surface dark:bg-dark-main border border-outline-variant rounded-lg text-sm text-on-surface dark:text-dark-title focus:outline-none focus:border-primary"
+            />
+          </div>
+
+          <!-- Specialty -->
+          <div>
+            <label
+              class="block text-xs font-bold text-on-surface dark:text-dark-title mb-1"
+              >What do they train?</label
+            >
+            <input
+              required
+              type="text"
+              name="specialty"
+              placeholder="e.g. Boxing, Strength"
+              class="w-full px-4 py-2.5 bg-surface dark:bg-dark-main border border-outline-variant rounded-lg text-sm text-on-surface dark:text-dark-title focus:outline-none focus:border-primary"
+            />
+            <p
+              class="text-[11px] text-on-surface-variant dark:text-dark-sub mt-1"
+            >
+              Separate multiple specialties with commas.
+            </p>
+          </div>
+
+          <!-- Hire date + Gender -->
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label
+                class="block text-xs font-bold text-on-surface dark:text-dark-title mb-1"
+                >Hire date</label
+              >
+              <input
+                required
+                type="date"
+                name="hireDate"
+                class="w-full px-4 py-2.5 bg-surface dark:bg-dark-main border border-outline-variant rounded-lg text-sm text-on-surface dark:text-dark-title focus:outline-none focus:border-primary"
+              />
+            </div>
+            <div>
+              <label
+                class="block text-xs font-bold text-on-surface dark:text-dark-title mb-1"
+                >Gender</label
+              >
+              <div class="flex items-center gap-4 h-[42px]">
+                <label
+                  class="flex items-center gap-1.5 text-sm text-on-surface dark:text-dark-title cursor-pointer"
+                >
+                  <input
+                    type="radio"
+                    name="gender"
+                    value="Male"
+                    required
+                    class="accent-primary"
+                  />
+                  Male
+                </label>
+                <label
+                  class="flex items-center gap-1.5 text-sm text-on-surface dark:text-dark-title cursor-pointer"
+                >
+                  <input
+                    type="radio"
+                    name="gender"
+                    value="Female"
+                    required
+                    class="accent-primary"
+                  />
+                  Female
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone + Email -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label
+                class="block text-xs font-bold text-on-surface dark:text-dark-title mb-1"
+                >Phone number</label
+              >
+              <input
+                required
+                type="tel"
+                name="phone"
+                placeholder="+20 100 123 4567"
+                class="w-full px-4 py-2.5 bg-surface dark:bg-dark-main border border-outline-variant rounded-lg text-sm text-on-surface dark:text-dark-title focus:outline-none focus:border-primary"
+              />
+            </div>
+            <div>
+              <label
+                class="block text-xs font-bold text-on-surface dark:text-dark-title mb-1"
+                >Email</label
+              >
+              <input
+                required
+                type="email"
+                name="email"
+                placeholder="name@gym.com"
+                class="w-full px-4 py-2.5 bg-surface dark:bg-dark-main border border-outline-variant rounded-lg text-sm text-on-surface dark:text-dark-title focus:outline-none focus:border-primary"
+              />
+            </div>
+          </div>
+
+          <div class="flex gap-3 pt-2">
+            <button
+              type="button"
+              onclick="closeOnboardForm()"
+              class="flex-1 py-2.5 border border-outline-variant text-on-surface-variant dark:text-dark-sub rounded-lg text-sm font-semibold hover:bg-surface-container-low transition-all"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="flex-1 py-2.5 bg-primary dark:bg-indigo-500 dark:hover:bg-indigo-600 text-on-primary dark:text-white rounded-lg text-sm font-bold hover:bg-primary-container transition-all"
+            >
+              Add Trainer
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <!--==============================================  end of trainer page -->

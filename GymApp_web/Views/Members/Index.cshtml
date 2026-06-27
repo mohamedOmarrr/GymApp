@@ -1,0 +1,722 @@
+﻿@{
+ViewData["Title"] = "Members";
+}
+
+<main
+    class="ml-0 navSwitch:ml-64 min-h-screen pt-16 navSwitch:pt-0 bg-surface-container-lowest dark:bg-dark-main pb-24 lg:pb-0"
+>
+    <div class="p-4 md:p-margin-desktop">
+        <!-- Top Bar / Header -->
+        <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between mb-lg gap-4"
+        >
+            <div>
+                <h2
+                    class="font-headline-lg text-3xl lg:text-headline-lg text-on-surface dark:text-secondary-container"
+                >
+                    Member Directory
+                </h2>
+                <p class="text-body-md text-outline dark:text-dark-sub">
+                    Manage and monitor 1,284 elite performance members
+                </p>
+            </div>
+            <button
+                class="hidden sm:flex bg-primary dark:bg-indigo-500 text-on-primary dark:text-dark-card font-bold px-6 py-3 rounded-xl items-center gap-2 hover:shadow-lg hover:-translate-y-0.5 transition-all active:translate-y-0"
+            >
+            <span
+                class="material-symbols-outlined dark:text-white"
+                data-icon="person_add"
+            >person_add</span
+            >
+                <span class="text-white bg-primary dark:bg-indigo-500"
+                >Add New Member</span
+                >
+            </button>
+        </div>
+
+        <!-- Stats Grid -->
+        <div
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-gutter mb-lg"
+        >
+            <!-- Card 1 -->
+            <div
+                class="glass-card p-md rounded-xl border border-t-4 border-primary dark:border-dark-title bg-white dark:bg-dark-staticard shadow-sm transition-colors duration-200"
+            >
+                <div class="flex items-center justify-between mb-4">
+              <span class="text-outline dark:text-dark-sub text-label-md"
+              >Total Members</span
+              >
+                    <span
+                        class="material-symbols-outlined text-primary dark:text-dark-title"
+                        data-icon="groups"
+                    >groups</span
+                    >
+                </div>
+                <p
+                    class="font-display-lg text-3xl lg:text-display-lg font-bold text-on-surface dark:text-dark-title"
+                >
+                    1,284
+                </p>
+                <div
+                    class="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 mt-2"
+                >
+              <span
+                  class="material-symbols-outlined text-sm"
+                  data-icon="trending_up"
+              >trending_up</span
+              >
+                    <span class="text-caption font-bold">+12% this month</span>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div
+                class="glass-card p-md rounded-xl border border-t-4 border-tertiary bg-white dark:bg-dark-staticard shadow-sm transition-colors duration-200"
+            >
+                <div class="flex items-center justify-between mb-4">
+              <span class="text-outline dark:text-dark-sub text-label-md"
+              >Active Members</span
+              >
+                    <span
+                        class="material-symbols-outlined text-tertiary"
+                        data-icon="check_circle"
+                    >check_circle</span
+                    >
+                </div>
+                <p
+                    class="font-display-lg text-3xl lg:text-display-lg font-bold text-on-surface dark:text-dark-title"
+                >
+                    1,102
+                </p>
+                <div
+                    class="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 mt-2"
+                >
+              <span
+                  class="material-symbols-outlined text-sm"
+                  data-icon="show_chart"
+              >show_chart</span
+              >
+                    <span class="text-caption font-bold">86% retention rate</span>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div
+                class="glass-card p-md rounded-xl border border-t-4 border-amber-500 bg-white dark:bg-dark-staticard shadow-sm transition-colors duration-200"
+            >
+                <div class="flex items-center justify-between mb-4">
+              <span class="text-outline dark:text-dark-sub text-label-md"
+              >Pending Renewals</span
+              >
+                    <span
+                        class="material-symbols-outlined text-amber-500"
+                        data-icon="pending_actions"
+                    >pending_actions</span
+                    >
+                </div>
+                <p
+                    class="font-display-lg text-3xl lg:text-display-lg font-bold text-on-surface dark:text-dark-title"
+                >
+                    42
+                </p>
+                <div
+                    class="flex items-center gap-1 text-amber-600 dark:text-amber-400 mt-2"
+                >
+              <span
+                  class="material-symbols-outlined text-sm"
+                  data-icon="schedule"
+              >schedule</span
+              >
+                    <span class="text-caption font-bold">Requires attention</span>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div
+                class="glass-card p-md rounded-xl border border-t-4 border-error bg-white dark:bg-dark-staticard shadow-sm transition-colors duration-200"
+            >
+                <div class="flex items-center justify-between mb-4">
+              <span class="text-outline dark:text-dark-sub text-label-md"
+              >Expired Plans</span
+              >
+                    <span
+                        class="material-symbols-outlined text-error"
+                        data-icon="error"
+                    >error</span
+                    >
+                </div>
+                <p
+                    class="font-display-lg text-3xl lg:text-display-lg font-bold text-on-surface dark:text-dark-title"
+                >
+                    18
+                </p>
+                <div
+                    class="flex items-center gap-1 text-error dark:text-red-400 mt-2"
+                >
+              <span
+                  class="material-symbols-outlined text-sm"
+                  data-icon="trending_down"
+              >trending_down</span
+              >
+                    <span class="text-caption font-bold">-4% conversion</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Member List Container -->
+        <div
+            class="glass-card bg-white dark:bg-dark-card rounded-xl overflow-hidden border border-slate-100 dark:border-neutral-800 shadow-sm transition-colors duration-200"
+        >
+            <!-- Filters & Search Header -->
+            <div
+                class="px-4 py-4 border-b border-slate-100 dark:border-neutral-800 bg-slate-50/50 dark:bg-neutral-900/40 flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
+            >
+                <div
+                    class="flex flex-col gap-3 w-full md:w-auto md:flex-row md:items-center md:gap-4"
+                >
+                    <!-- Mobile Search -->
+                    <div class="relative w-full md:hidden">
+                <span
+                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-neutral-500 text-xl"
+                    data-icon="search"
+                >search</span
+                >
+                        <input
+                            type="text"
+                            placeholder="Search members..."
+                            class="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-dark-staticard border border-slate-200 dark:border-neutral-700 rounded-xl text-sm focus:outline-none focus:border-primary dark:focus:border-dark-title transition-colors text-slate-700 dark:text-dark-title placeholder-slate-400 dark:placeholder-neutral-500"
+                        />
+                    </div>
+
+                    <!-- Tabs / Filter Buttons -->
+                    <div
+                        id="members-tabs-container"
+                        class="flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden -mx-4 px-4 md:mx-0 md:px-0"
+                    >
+                        <div
+                            class="flex border border-slate-200 dark:border-neutral-700 rounded-xl overflow-hidden bg-white dark:bg-dark-staticard p-0.5 flex-shrink-0"
+                        >
+                            <button
+                                data-active="true"
+                                class="tab-btn px-4 py-2 text-xs font-bold transition-all bg-primary dark:bg-dark-title text-on-primary dark:text-dark-card rounded-2xl uppercase tracking-tight"
+                            >
+                                All Members
+                            </button>
+
+                            <button
+                                class="tab-btn px-4 py-2 text-xs font-bold text-slate-600 dark:text-dark-sub transition-all hover:bg-slate-50 dark:hover:bg-neutral-800 rounded-lg uppercase tracking-tight"
+                            >
+                                Active
+                            </button>
+
+                            <button
+                                class="tab-btn px-4 py-2 text-xs font-bold text-slate-600 dark:text-dark-sub transition-all hover:bg-slate-50 dark:hover:bg-neutral-800 rounded-lg uppercase tracking-tight"
+                            >
+                                Pending
+                            </button>
+
+                            <button
+                                class="tab-btn px-4 py-2 text-xs font-bold text-slate-600 dark:text-dark-sub transition-all hover:bg-slate-50 dark:hover:bg-neutral-800 rounded-lg uppercase tracking-tight"
+                            >
+                                Expired
+                            </button>
+                        </div>
+
+                        <button
+                            class="flex items-center gap-2 text-xs font-bold px-4 py-2.5 border border-slate-200 dark:border-neutral-700 rounded-xl bg-white dark:bg-dark-staticard hover:bg-slate-50 dark:hover:bg-neutral-800 transition-colors flex-shrink-0 text-slate-700 dark:text-dark-title uppercase tracking-tight"
+                        >
+                  <span
+                      class="material-symbols-outlined text-base"
+                      data-icon="filter_list"
+                  >filter_list</span
+                  >
+                            Filter
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="text-xs text-slate-500 dark:text-dark-sub self-end md:self-auto font-medium"
+                >
+                    Showing 1-10 of 1,284
+                </div>
+            </div>
+
+            <!-- Desktop Desktop Table -->
+            <div
+                class="hidden lg:block custom-scrollbar-container overflow-x-auto"
+            >
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                    <tr
+                        class="bg-slate-50 dark:bg-neutral-900/60 border-b border-slate-100 dark:border-neutral-800"
+                    >
+                        <th
+                            class="px-6 py-4 font-semibold text-slate-500 dark:text-dark-sub uppercase tracking-wider text-[11px]"
+                        >
+                            Member
+                        </th>
+                        <th
+                            class="px-6 py-4 font-semibold text-slate-500 dark:text-dark-sub uppercase tracking-wider text-[11px]"
+                        >
+                            Status
+                        </th>
+                        <th
+                            class="px-6 py-4 font-semibold text-slate-500 dark:text-dark-sub uppercase tracking-wider text-[11px]"
+                        >
+                            Membership Plan
+                        </th>
+                        <th
+                            class="px-6 py-4 font-semibold text-slate-500 dark:text-dark-sub uppercase tracking-wider text-[11px]"
+                        >
+                            Next Billing
+                        </th>
+                        <th
+                            class="px-6 py-4 font-semibold text-slate-500 dark:text-dark-sub uppercase tracking-wider text-[11px]"
+                        >
+                            Attendance
+                        </th>
+                        <th
+                            class="px-6 py-4 font-semibold text-slate-500 dark:text-dark-sub uppercase tracking-wider text-[11px] text-right"
+                        >
+                            Actions
+                        </th>
+                    </tr>
+                    </thead>
+                    <tbody
+                        class="divide-y divide-slate-100 dark:divide-neutral-800/60"
+                    >
+                    <!-- Row 1: Alex -->
+                    <tr
+                        class="hover:bg-slate-50/80 dark:hover:bg-neutral-900/40 transition-colors group"
+                    >
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <img
+                                    alt="Alex Rivers"
+                                    class="w-10 h-10 rounded-full object-cover border border-slate-200 dark:border-neutral-700"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCo7VBKFdMiNeVQhVzM0AdpIptAd_DgQqwm3ve0ERVsmoGNThiK4Ja0GPRgAzBTAUK2L8T3l1yrFYEIyx5eJUVhdk1WFt2mSBQL5GgcGdfGHKPv9sNjjpMh1WOTCzbKIzAjCCLoh6m1PLqZcM_o9SItCbKLerjUqwqefJvH7S_Uhxs8exT2yoX-fynsJnCZ_FvfYNy_ByHQhbld4c9n8DhZWKZL7rY94-E6RvqJfTnTFUERM1_4inVnBs2rCZDEU9JLx7ijvhXce5P8"
+                                />
+                                <div>
+                                    <p
+                                        class="font-semibold text-slate-900 dark:text-dark-title text-sm"
+                                    >
+                                        Alex Rivers
+                                    </p>
+                                    <p class="text-xs text-slate-400 dark:text-dark-sub">
+                                        alex.r@example.com
+                                    </p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                    <span
+                        class="px-3 py-1 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold rounded-full uppercase"
+                    >Active</span
+                    >
+                        </td>
+                        <td
+                            class="px-6 py-4 text-sm text-slate-700 dark:text-dark-title font-medium"
+                        >
+                            Platinum Elite
+                        </td>
+                        <td
+                            class="px-6 py-4 text-sm text-slate-500 dark:text-dark-sub"
+                        >
+                            Oct 12, 2026
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-2">
+                                <div
+                                    class="w-24 h-1.5 bg-slate-100 dark:bg-neutral-800 rounded-full overflow-hidden"
+                                >
+                                    <div
+                                        class="bg-primary dark:bg-dark-title h-full"
+                                        style="width: 92%"
+                                    ></div>
+                                </div>
+                                <span
+                                    class="text-xs font-bold text-primary dark:text-dark-title"
+                                >92%</span
+                                >
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <div
+                                class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity"
+                            >
+                                <button
+                                    class="p-2 hover:bg-slate-100 dark:hover:bg-neutral-800 rounded-lg text-primary dark:text-dark-title"
+                                    title="Chat"
+                                >
+                                    <span class="material-symbols-outlined">chat</span>
+                                </button>
+                                <button
+                                    class="p-2 hover:bg-slate-100 dark:hover:bg-neutral-800 rounded-lg text-slate-400 dark:text-neutral-500"
+                                    title="Edit"
+                                >
+                                    <span class="material-symbols-outlined">edit</span>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Row 2: Jordan -->
+                    <tr
+                        class="hover:bg-slate-50/80 dark:hover:bg-neutral-900/40 transition-colors group"
+                    >
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <img
+                                    alt="Jordan Chen"
+                                    class="w-10 h-10 rounded-full object-cover border border-slate-200 dark:border-neutral-700"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbivcAzPYLWbmeUlOCX8QI6k7bAuvNv3XATM1ChvVejLrhZxLc2BC_r0rjjBfJBvgtxummcV5phyJF6EYon5EozDLQiQSFVmrQkntpbfN_MMi_e44LZcljB2QUywrw7y_AJP6xHmSCIE7z30MzBmRMcWuoW8uvV3uh_fLrdX3BbtfHuN5s1scK4Cq0Io0sAUa-JJHbtVQpGrcKICIecB6lxZxUQAOOnQYehoc2TuJhTNZ8efn6UV5uBQFQtzY6bRzSkVQn_gtTg-Nl"
+                                />
+                                <div>
+                                    <p
+                                        class="font-semibold text-slate-900 dark:text-dark-title text-sm"
+                                    >
+                                        Jordan Chen
+                                    </p>
+                                    <p class="text-xs text-slate-400 dark:text-dark-sub">
+                                        j.chen@performance.com
+                                    </p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                    <span
+                        class="px-3 py-1 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 text-[11px] font-bold rounded-full uppercase"
+                    >Pending</span
+                    >
+                        </td>
+                        <td
+                            class="px-6 py-4 text-sm text-slate-700 dark:text-dark-title font-medium"
+                        >
+                            Advanced Strength
+                        </td>
+                        <td
+                            class="px-6 py-4 text-sm text-error dark:text-red-400 font-bold"
+                        >
+                            Overdue (2d)
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-2">
+                                <div
+                                    class="w-24 h-1.5 bg-slate-100 dark:bg-neutral-800 rounded-full overflow-hidden"
+                                >
+                                    <div
+                                        class="bg-amber-500 h-full"
+                                        style="width: 45%"
+                                    ></div>
+                                </div>
+                                <span
+                                    class="text-xs font-bold text-amber-600 dark:text-amber-400"
+                                >45%</span
+                                >
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <div
+                                class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity"
+                            >
+                                <button
+                                    class="p-2 hover:bg-slate-100 dark:hover:bg-neutral-800 rounded-lg text-primary dark:text-dark-title"
+                                    title="Call"
+                                >
+                                    <span class="material-symbols-outlined">call</span>
+                                </button>
+                                <button
+                                    class="p-2 hover:bg-slate-100 dark:hover:bg-neutral-800 rounded-lg text-slate-400 dark:text-neutral-500"
+                                    title="Edit"
+                                >
+                                    <span class="material-symbols-outlined">edit</span>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Row 3: Sarah -->
+                    <tr
+                        class="hover:bg-primary-container/5 dark:hover:bg-neutral-900/40 transition-colors group"
+                    >
+                        <td class="px-md py-4">
+                            <div class="flex items-center gap-3">
+                                <img
+                                    alt="Sarah Jenkins"
+                                    class="w-10 h-10 rounded-full object-cover border border-outline-variant/30 dark:border-neutral-700"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL2GDe_Q9z71TKr09fzUl47U2AyqFe8GPXTeoBdvCnvHHosxFFkUEitwj1ldmulU8IldIKbKEk9OIQxy9osx0bRYzNwbIin9rA69U7UqqkQZXErl4GDi8xLJYhb-BH8IjQB756EDvsGFjczTJzpc0fxb-UV9O8mKiPWjYKH9_ifCdl6C9ba6jyA19dHHHadBibD_0VRQOFP1F9QCtU4JDpJmVPQr7LjhQ0r8aOSpWXeh7r_Egv0rZ7qJkcoyuSnWROOACNwczYho-g"
+                                />
+                                <div>
+                                    <p
+                                        class="font-label-md text-on-surface dark:text-dark-title text-sm font-semibold"
+                                    >
+                                        Sarah Jenkins
+                                    </p>
+                                    <p class="text-caption text-outline dark:text-dark-sub">
+                                        s.jenkins@lifestyle.co
+                                    </p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-md py-4">
+                    <span
+                        class="px-3 py-1 bg-tertiary/10 dark:bg-emerald-950/40 text-tertiary dark:text-emerald-400 text-[12px] font-bold rounded-full uppercase tracking-tight"
+                    >Active</span
+                    >
+                        </td>
+                        <td class="px-md py-4">
+                    <span
+                        class="text-body-md font-medium text-on-surface dark:text-dark-title text-sm"
+                    >Premium Monthly</span
+                    >
+                        </td>
+                        <td class="px-md py-4">
+                    <span
+                        class="text-body-md text-on-surface-variant dark:text-dark-sub text-sm"
+                    >Nov 01, 2023</span
+                    >
+                        </td>
+                        <td class="px-md py-4">
+                            <div class="flex items-center gap-2">
+                                <div
+                                    class="w-24 h-2 bg-surface-container dark:bg-neutral-800 rounded-full overflow-hidden"
+                                >
+                                    <div
+                                        class="bg-primary dark:bg-dark-title h-full"
+                                        style="width: 78%"
+                                    ></div>
+                                </div>
+                                <span
+                                    class="text-caption font-bold text-primary dark:text-dark-title"
+                                >78%</span
+                                >
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <div
+                                class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity"
+                            >
+                                <button
+                                    class="p-2 hover:bg-slate-100 dark:hover:bg-neutral-800 rounded-lg text-primary dark:text-dark-title"
+                                    title="Chat"
+                                >
+                                    <span class="material-symbols-outlined">chat</span>
+                                </button>
+                                <button
+                                    class="p-2 hover:bg-slate-100 dark:hover:bg-neutral-800 rounded-lg text-slate-400 dark:text-neutral-500"
+                                    title="Edit"
+                                >
+                                    <span class="material-symbols-outlined">edit</span>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Row 4: Robert -->
+                    <tr
+                        class="hover:bg-primary-container/5 dark:hover:bg-neutral-900/40 transition-colors group"
+                    >
+                        <td class="px-md py-4">
+                            <div class="flex items-center gap-3">
+                                <img
+                                    alt="Robert Vance"
+                                    class="w-10 h-10 rounded-full object-cover border border-outline-variant/30 dark:border-neutral-700"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8BkwTEMQwHh7tQNNnSh3xD3fuaFkeXjD2zw1DhVZNaPvQ6tG2dE2qk3U-SK176SglyDxBGA-Ie8IBVSPFRbBAqjx2DdG0pxyVyO656eKm6yk7BlI4_z1a8AcJAUXwEFBZNzD9nVUtbdJFAgNPseB0hITSzwivWnO4376_uaBqNODJ2KDAf-D3KWwE2xoeg4ChBs-926lAwFmQAhEVzmo6rlXYa0D5oYkJlIX9MN3s6o6qnEoyXWaN1vjY0Z-hLgKOlktbUu2aj4Kt"
+                                />
+                                <div>
+                                    <p
+                                        class="font-label-md text-on-surface dark:text-dark-title text-sm font-semibold"
+                                    >
+                                        Robert Vance
+                                    </p>
+                                    <p class="text-caption text-outline dark:text-dark-sub">
+                                        r.vance@corporate.net
+                                    </p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-md py-4">
+                    <span
+                        class="px-3 py-1 bg-error/10 dark:bg-red-950/40 text-error dark:text-red-400 text-[12px] font-bold rounded-full uppercase tracking-tight"
+                    >Expired</span
+                    >
+                        </td>
+                        <td class="px-md py-4">
+                    <span
+                        class="text-body-md font-medium text-on-surface dark:text-dark-title text-sm"
+                    >Basic Access</span
+                    >
+                        </td>
+                        <td class="px-md py-4">
+                    <span
+                        class="text-body-md text-outline dark:text-dark-sub text-sm"
+                    >Sep 30, 2023</span
+                    >
+                        </td>
+                        <td class="px-md py-4">
+                            <div class="flex items-center gap-2">
+                                <div
+                                    class="w-24 h-2 bg-surface-container dark:bg-neutral-800 rounded-full overflow-hidden"
+                                >
+                                    <div class="bg-error h-full" style="width: 12%"></div>
+                                </div>
+                                <span
+                                    class="text-caption font-bold text-error dark:text-red-400"
+                                >12%</span
+                                >
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <div
+                                class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity"
+                            >
+                                <button
+                                    class="p-2 hover:bg-slate-100 dark:hover:bg-neutral-800 rounded-lg text-primary dark:text-dark-title"
+                                    title="Chat"
+                                >
+                                    <span class="material-symbols-outlined">chat</span>
+                                </button>
+                                <button
+                                    class="p-2 hover:bg-slate-100 dark:hover:bg-neutral-800 rounded-lg text-slate-400 dark:text-neutral-500"
+                                    title="Edit"
+                                >
+                                    <span class="material-symbols-outlined">edit</span>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mobile Cards Stack -->
+            <div
+                class="block lg:hidden p-4 space-y-4 bg-slate-50/30 dark:bg-neutral-900/20"
+            >
+                <!-- Mobile Row 1 -->
+                <div
+                    class="bg-white dark:bg-dark-staticard rounded-2xl p-4 border-l-4 border-l-primary dark:border-l-dark-title border-t border-r border-b border-slate-100 dark:border-neutral-800/60 shadow-sm flex items-center justify-between transition-colors duration-200"
+                >
+                    <div class="flex items-center gap-4">
+                        <img
+                            alt="Alex Rivers"
+                            class="w-14 h-14 rounded-xl object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCo7VBKFdMiNeVQhVzM0AdpIptAd_DgQqwm3ve0ERVsmoGNThiK4Ja0GPRgAzBTAUK2L8T3l1yrFYEIyx5eJUVhdk1WFt2mSBQL5GgcGdfGHKPv9sNjjpMh1WOTCzbKIzAjCCLoh6m1PLqZcM_o9SItCbKLerjUqwqefJvH7S_Uhxs8exT2yoX-fynsJnCZ_FvfYNy_ByHQhbld4c9n8DhZWKZL7rY94-E6RvqJfTnTFUERM1_4inVnBs2rCZDEU9JLx7ijvhXce5P8"
+                        />
+                        <div>
+                            <h4
+                                class="font-bold text-slate-900 dark:text-dark-title text-lg leading-tight"
+                            >
+                                Alex Rivers
+                            </h4>
+                            <p
+                                class="text-sm text-slate-500 dark:text-dark-sub flex items-center gap-1.5 mt-1"
+                            >
+                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                Platinum Elite
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Row 2 -->
+                <div
+                    class="bg-white dark:bg-dark-staticard rounded-2xl p-4 border-l-4 border-l-amber-500 border-t border-r border-b border-slate-100 dark:border-neutral-800/60 shadow-sm flex items-center justify-between transition-colors duration-200"
+                >
+                    <div class="flex items-center gap-4">
+                        <img
+                            alt="Jordan Chen"
+                            class="w-14 h-14 rounded-xl object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbivcAzPYLWbmeUlOCX8QI6k7bAuvNv3XATM1ChvVejLrhZxLc2BC_r0rjjBfJBvgtxummcV5phyJF6EYon5EozDLQiQSFVmrQkntpbfN_MMi_e44LZcljB2QUywrw7y_AJP6xHmSCIE7z30MzBmRMcWuoW8uvV3uh_fLrdX3BbtfHuN5s1scK4Cq0Io0sAUa-JJHbtVQpGrcKICIecB6lxZxUQAOOnQYehoc2TuJhTNZ8efn6UV5uBQFQtzY6bRzSkVQn_gtTg-Nl"
+                        />
+                        <div>
+                            <h4
+                                class="font-bold text-slate-900 dark:text-dark-title text-lg leading-tight"
+                            >
+                                Jordan Chen
+                            </h4>
+                            <p
+                                class="text-sm text-slate-500 dark:text-dark-sub flex items-center gap-1.5 mt-1"
+                            >
+                                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                                Advanced Strength
+                            </p>
+                        </div>
+                    </div>
+                    <button
+                        class="w-11 h-11 rounded-xl bg-blue-50 dark:bg-neutral-800 text-blue-600 dark:text-dark-title flex items-center justify-center hover:bg-blue-100 dark:hover:bg-neutral-700 transition-colors"
+                    >
+                <span class="material-symbols-outlined font-light text-xl"
+                >call</span
+                >
+                    </button>
+                </div>
+
+                <!-- Mobile Row 3 -->
+                <div
+                    class="bg-white dark:bg-dark-staticard rounded-2xl p-4 border-l-4 border-l-tertiary border-t border-r border-b border-slate-100 dark:border-neutral-800/60 shadow-sm flex items-center justify-between transition-colors duration-200"
+                >
+                    <div class="flex items-center gap-4">
+                        <img
+                            alt="Sarah Jenkins"
+                            class="w-14 h-14 rounded-xl object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDGwlYUWBITftyNUf4nUtJJ1G36RndXksxNLw_3q7v_jv78nvqferas5dzoPAEoXyNuOw4VYUZcpgegqwoKo2CMoC8kz2dFnBC3csOF95Rznm-umlAd_IeSEcMKT8zVVtuI7pKT4Ona2IGTdmv2fTqkZ3PcinWjLb9rGTE-ktNrv2vGzWC3vlAy0EtXL5qrAifCc52JBHVB37uDzjEPhjTAdysVB1OlLqIjogFvZFRewBbtzEC1Qf4gpwRPefds1PJCwOX1TRP64OI"
+                        />
+                        <div>
+                            <h4
+                                class="font-bold text-slate-900 dark:text-dark-title text-lg leading-tight"
+                            >
+                                Sarah Jenkins
+                            </h4>
+                            <p
+                                class="text-sm text-slate-500 dark:text-dark-sub flex items-center gap-1.5 mt-1"
+                            >
+                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                Premium Monthly
+                            </p>
+                        </div>
+                    </div>
+                    <button
+                        class="w-11 h-11 rounded-xl bg-blue-50 dark:bg-neutral-800 text-blue-600 dark:text-dark-title flex items-center justify-center hover:bg-blue-100 dark:hover:bg-neutral-700 transition-colors"
+                    >
+                <span class="material-symbols-outlined font-light text-xl"
+                >mail</span
+                >
+                    </button>
+                </div>
+
+                <!-- Mobile Row 4 -->
+                <div
+                    class="bg-white dark:bg-dark-staticard rounded-2xl p-4 border-l-4 border-l-error border-t border-r border-b border-slate-100 dark:border-neutral-800/60 shadow-sm flex items-center justify-between transition-colors duration-200"
+                >
+                    <div class="flex items-center gap-4">
+                        <img
+                            alt="Robert Vance"
+                            class="w-14 h-14 rounded-xl object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8BkwTEMQwHh7tQNNnSh3xD3fuaFkeXjD2zw1DhVZNaPvQ6tG2dE2qk3U-SK176SglyDxBGA-Ie8IBVSPFRbBAqjx2DdG0pxyVyO656eKm6yk7BlI4_z1a8AcJAUXwEFBZNzD9nVUtbdJFAgNPseB0hITSzwivWnO4376_uaBqNODJ2KDAf-D3KWwE2xoeg4ChBs-926lAwFmQAhEVzmo6rlXYa0D5oYkJlIX9MN3s6o6qnEoyXWaN1vjY0Z-hLgKOlktbUu2aj4Kt"
+                        />
+                        <div>
+                            <h4
+                                class="font-bold text-slate-900 dark:text-dark-title text-lg leading-tight"
+                            >
+                                Robert Vance
+                            </h4>
+                            <p
+                                class="text-sm text-slate-500 dark:text-dark-sub flex items-center gap-1.5 mt-1"
+                            >
+                                <span class="w-2 h-2 rounded-full bg-error"></span>
+                                Basic Access
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Decorative Glow -->
+    <div
+        class="fixed bottom-0 right-0 w-64 h-64 bg-primary/5 dark:bg-dark-title/5 rounded-full -mr-32 -mb-32 blur-3xl pointer-events-none"
+    ></div>
+</main>

@@ -1,0 +1,119 @@
+﻿
+
+    <header
+      class="hidden navSwitch:flex h-20 sticky top-0 z-40 w-full bg-surface/80 dark:bg-dark-header backdrop-blur-md border-b border-outline-variant/30 flex items-center justify-between px-margin-desktop pl-72"
+    >
+      <div class="flex items-center gap-8 flex-1">
+        <div class="large:w-96 min-w-44 relative group">
+          <span
+            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline"
+            data-icon="search"
+            >search</span
+          >
+          <input
+            class="w-full truncate bg-surface-container-low border border-outline-variant rounded-full py-2 pl-10 pr-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all"
+            placeholder="Search members, sessions, trainers..."
+            type="text"
+          />
+        </div>
+      </div>
+      <div class="flex items-center gap-6">
+        <div class="flex items-center gap-4">
+          <button
+            class="text-on-surface-variant dark:text-dark-sub hover:text-primary transition-colors"
+          >
+            <span class="material-symbols-outlined" data-icon="notifications"
+              >notifications</span
+            >
+          </button>
+          <button
+            class="text-on-surface-variant dark:text-dark-sub hover:text-primary transition-colors"
+          >
+            <span class="material-symbols-outlined" data-icon="history"
+              >history</span
+            >
+          </button>
+          <button
+            class="text-on-surface-variant dark:text-dark-sub hover:text-primary transition-colors"
+          >
+            <span class="material-symbols-outlined" data-icon="help">help</span>
+          </button>
+        </div>
+        <div class="h-10 w-[1px] bg-outline-variant/30"></div>
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <p
+              class="font-bold text-on-surface dark:text-dark-title leading-none"
+            >
+              Admin Panel
+            </p>
+            <p class="text-caption text-on-surface-variant dark:text-dark-sub">
+              System Manager
+            </p>
+          </div>
+          <img
+            alt="Administrator Profile"
+            class="h-10 w-10 rounded-full border-2 border-primary-container object-cover"
+            data-alt="A professional headshot of a middle-aged male administrator with a confident smile, set against a blurred high-tech office background. The lighting is bright and professional, emphasizing clarity and trust. He wears a sharp corporate-casual navy blazer. The overall aesthetic is clean, sophisticated, and fits a high-performance business environment."
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRaXu8UBISSb5m3Bdnli5MTvjdCcss29mjC3xkJviHgUB1a4vbkXDE64z63T07jDkn_fdNmSNsMQNz4KMLqBcnd53zdpHlwjYki76JODANUFKKyFTWGARb8lTDmkEnqZTdrnktY61eAC6Qg-VFOGLUJ8ZCHdCe-Q3Q7S1JgTMmG5zQ4uknfH1mvsspO9jRx1JSrSg0CAtC-4ucqG6BlFKDpzSXHPNnpdTNK892iXlw6MLDu2E_pXMCi3FhzOzau3kREjiZTqdq2Dwf"
+          />
+        </div>
+      </div>
+    </header>
+    <!--========================================= TopAppBar Mobile -->
+    <header
+      class="fixed top-0 left-0 right-0 h-16 md:h-20 bg-white border-b dark:bg-dark-header border-slate-200 dark:border-dark-card flex items-center justify-between px-4 md:px-8 z-50 navSwitch:hidden"
+    >
+      <h1
+        class="font-display-lg text-xl dark:text-dark-title md:text-2xl font-bold text-primary"
+      >
+        PowerFitness
+      </h1>
+
+      <div class="flex items-center gap-4">
+        <button
+          class="theme-toggle px-1 navSwitch:px-2 py-1 w-[60px] navSwitch:w-[120px] bg-surface-container-high dark:bg-dark-card text-on-surface dark:text-dark-title border-[3px] border-outline-variant/30 dark:border-dark-border rounded-3xl hover:opacity-90 transition-all ease-in-out duration-700 flex items-center justify-start shadow-sm cursor-pointer"
+          title="Toggle Theme"
+        >
+          <svg
+            class="theme-toggle-dark-icon w-5 h-5 navSwitch:w-7 navSwitch:h-7 text-indigo-500 hidden"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"
+            />
+          </svg>
+
+          <svg
+            class="theme-toggle-light-icon w-5 h-5 navSwitch:w-7 navSwitch:h-7 text-yellow-500"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+            />
+          </svg>
+        </button>
+
+        <div
+          class="h-8 w-8 md:h-10 md:w-10 rounded-full overflow-hidden border border-slate-300"
+        >
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRaXu8UBISSb5m3Bdnli5MTvjdCcss29mjC3xkJviHgUB1a4vbkXDE64z63T07jDkn_fdNmSNsMQNz4KMLqBcnd53zdpHlwjYki76JODANUFKKyFTWGARb8lTDmkEnqZTdrnktY61eAC6Qg-VFOGLUJ8ZCHdCe-Q3Q7S1JgTMmG5zQ4uknfH1mvsspO9jRx1JSrSg0CAtC-4ucqG6BlFKDpzSXHPNnpdTNK892iXlw6MLDu2E_pXMCi3FhzOzau3kREjiZTqdq2Dwf"
+            alt="User profile"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </header>
